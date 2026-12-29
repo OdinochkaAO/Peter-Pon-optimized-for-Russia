@@ -1,0 +1,127 @@
+
+[2026-12-27T19:23:54Z] prepare tree
+
+[2026-12-27T19:23:54Z] Installing OpenWrt build dependencies
+debconf: delaying package configuration, since apt-utils is not installed
+
+[2026-12-27T19:24:44Z] Peter-Pon r708 source already in the volume
+
+[2026-12-27T19:24:44Z] Checking that tag r708 still points at the pinned commit
+pin OK: r708 -> 74c41c3cc70537d6baf9aa92a5082eda3645bc19
+
+[2026-12-27T19:24:45Z] OpenWrt tree already configured in the volume (incremental build)
+OpenWrt pin: 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
+PREP-DONE
+
+[2026-12-27T19:24:45Z] local changes (default address)
+ok  target/linux/lantiq/falcon/base-files/etc/board.d/02_network
+ok  package/gpon/omci-utils-ng/src/src/common/omng_lct.h
+ok  package/gpon/omci-utils-ng/src/src/config_onu/config_onu.c
+ok  package/luci-app-gpon/htdocs/luci-static/resources/view/gpon/flash.js
+ok  .config PREINIT_IP
+CUSTOMIZE-DONE
+
+[2026-12-27T19:24:45Z] vendor files from the saved vendor firmware dump (no module needed)
+supplied  required gpon-stack-config/files/etc/mibs/alu_data_1g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_data_1g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/alu_data_2g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_data_2g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/alu_data_4g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_data_4g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/alu_voice_1g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_voice_1g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/alu_voice_2g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_voice_2g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/alu_voice_4g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/alu_voice_4g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_1g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_1g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1g_8q.ini + change-markers
+supplied  required gpon-stack-config/files/etc/mibs/data_1g_8q_us1280_ds512.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1g_8q_us1280_ds512.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/data_1g_8q_us640_ds512.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1g_8q_us640_ds512.ini + change-markers
+supplied  required gpon-stack-config/files/etc/mibs/data_1v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_1v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_1v_8q.ini + veip-default+me131
+supplied  required gpon-stack-config/files/etc/mibs/data_2g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_2g_4q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/data_2g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_2g_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/data_2v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_2v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_2v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_2v_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_4g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_4g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_4g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_4g_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/data_4v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_4v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/data_4v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_4v_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/data_8g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/data_8g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/ds_data_1g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/ds_data_1g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/nameless.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/nameless.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/trunk_2g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/trunk_2g_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/voice_1g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_1g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_1g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_1g_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/voice_1v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_1v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_1v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_1v_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/voice_2g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_2g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_2g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_2g_8q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_2v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_2v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_2v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_2v_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/voice_4g_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_4g_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_4g_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_4g_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/mibs/voice_4v_4q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_4v_4q.ini
+supplied  required gpon-stack-config/files/etc/mibs/voice_4v_8q.ini  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/mibs/voice_4v_8q.ini + me131
+supplied  required gpon-stack-config/files/etc/config/goi_config  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/config/goi_config
+supplied  required gpon-stack-config/files/etc/config/goi_defaults  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/config/goi_defaults + goi-rogue
+supplied  required gpon-stack-config/files/etc/optic/goi_age  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_age
+supplied  required gpon-stack-config/files/etc/optic/goi_table_laser_ref.csv  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_table_laser_ref.csv
+supplied  required gpon-stack-config/files/etc/optic/goi_table_laser_ref_base.csv  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_table_laser_ref_base.csv
+supplied  required gpon-stack-config/files/etc/optic/goi_table_rssi1490_corr.csv  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_table_rssi1490_corr.csv
+supplied  required gpon-stack-config/files/etc/optic/goi_table_text_corr.csv  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_table_text_corr.csv
+supplied  required gpon-stack-config/files/etc/optic/goi_table_vapd_bd.csv  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/optic/goi_table_vapd_bd.csv
+supplied  required gpon-stack-config/files/etc/goiupgrade.conf  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/etc/goiupgrade.conf
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/falcon_gpe_fw.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/falcon_gpe_fw.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse0.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse0.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse1.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse1.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse2.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse2.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse3.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse3.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse4.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse4.bin
+supplied  required gpon-stack-firmware/files/lib/firmware/sfu/tse5.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/lib/firmware/sfu/tse5.bin
+supplied  required omci-utils-ng/vendor/sfp_default_a0.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/opt/lantiq/bin/sfp_i2c + embedded:256
+supplied  required omci-utils-ng/vendor/sfp_default_a2.bin  <- sfp-linux_slot0.bin (squashfs at 0x127f89):/opt/lantiq/bin/sfp_i2c + embedded:384
+fetch-vendor-files: 54 of 54 supplied by these inputs, 0 present already; 0 required missing
+fetch-vendor-files: Git: the 54 files of the table are listed in /work/project/openwrt/.git/info/exclude already (Git leaves them out)
+fetch-vendor-files: 54 of 54 file(s) present with the expected bytes and mode; 0 required missing or wrong
+
+[2026-12-27T19:24:45Z] make -j12
+ make[3] -C package/network/ipv6/odhcp6c compile
+ make[4] scripts/config/conf
+ make[3] -C package/system/procd compile
+ make[3] -C package/system/hardware-support compile
+ make[3] -C package/kernel/linux compile
+ make[3] -C package/luci-overrides/modules/luci-base compile
+ make[3] -C package/system/fstools compile
+ make[3] -C package/network/utils/nftables compile
+ make[3] -C package/base-files compile
+ make[3] -C feeds/luci/modules/luci-mod-system compile
+ make[3] -C package/boot/uboot-tools compile
+ make[3] -C feeds/luci/themes/luci-theme-bootstrap compile
+ make[3] -C package/luci-i18n-peterpon compile
+ make[3] -C package/luci-overrides/modules/luci-mod-network compile
+ make[3] -C package/luci-overrides/modules/luci-mod-status compile
+ make[3] -C package/luci-overrides/applications/luci-app-package-manager compile
+ make[3] -C package/luci-overrides/applications/luci-app-watchcat compile
+ make[3] -C package/gpon/gpon-stack-bin compile
+ make[3] -C package/luci-overrides/themes/luci-theme-footstrap compile
+ make[3] -C package/network/config/firewall4 compile
+ make[3] -C package/luci-overrides/applications/luci-app-firewall compile
+ make[3] -C package/gpon/omci-utils-ng compile
+ make[3] -C feeds/luci/modules/luci-mod-admin-full compile
+ make[3] -C package/gpon/gpon-pon-watch compile
+ make[3] -C package/gpon/gpon-stack-config compile
+ make[3] -C package/luci-app-gpon compile
+ make[2] package/install
+ make[2] target/install
+ make[3] -C target/linux install
+ make[2] package/index json_overview_image_info checksum
+
+[2026-12-27T19:27:04Z] stage
+Peter-Pon tag: r708 (commit 74c41c3cc70537d6baf9aa92a5082eda3645bc19), OpenWrt pin 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
+OpenWrt revision: r39658-228299a66a
+Kernel: 6.18.68
+Local change: default management address 192.168.1.10/24 (board.d/02_network, omng_lct.h, texts); see customize.sh
+Vendor files taken from: sfp-linux_slot0.bin (saved vendor firmware dump), not from a running module
+Identity in image: none (no GPON serial, PLOAM password, LOID, MAC or password hash)
+Built UTC: 2026-12-27T19:27:05Z
+Image: openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin  bytes: 6816396
+Image SHA256: d75fbfdca9394115ffedbb4d8d27f716de0114a7941bbd270a88a9f159928e10
+Installer SHA256: b1caaf563afc1d4a0ec4244043292d91ba06130cc2726f79911a0a8bd1b5011a
+
+[2026-12-27T19:27:05Z] SUCCESS

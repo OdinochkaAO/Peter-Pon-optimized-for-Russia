@@ -1,0 +1,26 @@
+Release: 2026-12-27_2223-MSK_Peter-Pon-r708_OpenWrt-SNAPSHOT-r39658-228299a66a-k6.18.68
+Created: 2026-12-27 22:27:08 +03:00
+
+Firmware
+  Peter-Pon tag: r708 (commit 74c41c3cc70537d6baf9aa92a5082eda3645bc19)
+  Image: openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin
+  Image bytes: 6816396
+  Image SHA256: d75fbfdca9394115ffedbb4d8d27f716de0114a7941bbd270a88a9f159928e10
+  Installer SHA256: b1caaf563afc1d4a0ec4244043292d91ba06130cc2726f79911a0a8bd1b5011a
+  Built UTC: 2026-12-27T19:27:05Z
+  Default management address: 192.168.1.10
+
+Build
+  Docker image: ubuntu:22.04 (present before run: True, pulled: False)
+  Docker volume: ppbuild (present before run: True, tree prepared: True)
+  Docker Desktop started by the pipeline: False
+  Build duration: 192 s
+  Jobs: 12
+
+Documentation
+  Markdown: 2026-12-27_2223-MSK_Peter-Pon-r708_OpenWrt-SNAPSHOT-r39658-228299a66a-k6.18.68_Установка-обновление-откат_RU.md
+  DOCX: 2026-12-27_2223-MSK_Peter-Pon-r708_OpenWrt-SNAPSHOT-r39658-228299a66a-k6.18.68_Установка-обновление-откат_RU.docx
+
+Result
+  Files: 8, total 6,7 MB
+  Firmware write performed: no

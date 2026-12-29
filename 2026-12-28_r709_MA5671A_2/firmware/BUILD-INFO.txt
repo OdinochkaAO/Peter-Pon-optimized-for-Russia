@@ -1,0 +1,11 @@
+Peter-Pon tag: r709 (commit f5e79ebc0b60277464a1e708db9a8aa5a9b82b2a), OpenWrt pin 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
+OpenWrt revision: r39658-228299a66a
+Kernel: 6.18.68
+Languages embedded in the image: ru
+Local change: default management address 192.168.1.10/24 (board.d/02_network, omng_lct.h, texts); see customize.sh
+Vendor files taken from: sfp-linux_slot0.bin (saved vendor firmware dump), not from a running module
+Identity in image: none (no GPON serial, PLOAM password, LOID, MAC or password hash)
+Built UTC: 2026-12-28T19:25:46Z
+Image: openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin  bytes: 7078540
+Image SHA256: 0c649671ab5bd6c274bc479233ed080ac08372848d2fd10b20fcbb9b327eab00
+Installer SHA256: ba93749b0947f168571329ca284f8bf6595c95ba54a8f202e9557141790caf47

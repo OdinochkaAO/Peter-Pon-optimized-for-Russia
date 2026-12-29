@@ -1,0 +1,22 @@
+MA5671A firmware release - source provenance
+
+Target module
+  Huawei MA5671A-G1 / Lantiq FALC ON, 16 MB flash, two firmware slots
+  Management address: 192.168.1.10
+
+Firmware source
+  Project: https://github.com/metal-stress/peter-pon-openwrt-falcon
+  Tag: r708
+  Tag commit: 74c41c3cc70537d6baf9aa92a5082eda3645bc19
+  OpenWrt pin: 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
+
+Build method
+  Ubuntu 22.04 in Docker (ubuntu:22.04); volume ppbuild re-used, so only changed packages rebuild.
+  Vendor files: read from the saved vendor dump sfp-linux_slot0.bin (read-only), not from a live stick.
+  Vendor dump MD5: e037da0721eafa108b0956788930cae3
+  Local change: default management address 192.168.1.10 (see customize.sh).
+  Identity in image: none (no GPON serial, PLOAM password, LOID, MAC or password hash)
+
+Safety boundary
+  Building and packaging only. No firmware write or reboot has been performed.
+  Verify SHA256SUMS and review the installer dry-run before flashing.

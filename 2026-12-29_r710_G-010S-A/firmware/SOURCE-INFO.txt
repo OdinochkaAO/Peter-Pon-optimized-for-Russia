@@ -1,0 +1,28 @@
+Nokia G-010S-A firmware release - source provenance
+
+Target module
+  Nokia G-010S-A / Lantiq FALC ON (same chip as the MA5671A)
+  Status in Peter-Pon: experimental
+  Management address: 192.168.1.1
+
+The image is the same file for every supported module
+  Peter-Pon ships ONE image (lantiq/falcon) for the MA5671A, FS GPON-ONU-34-20BI,
+  Nokia G-010S-P and Nokia G-010S-A. There is no per-module compile; only the first
+  installation differs (the G-010S-A converts its flash layout first, see G010SA.txt).
+
+Firmware source
+  Project: https://github.com/metal-stress/peter-pon-openwrt-falcon
+  Tag: r710
+  Tag commit: a97750faa13384542664d0a7ab4b08d018cafc18
+  OpenWrt pin: 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
+
+Build method
+  Ubuntu 22.04 in Docker (ubuntu:22.04); volume ppbuild re-used, so only changed packages rebuild.
+  Vendor files: read from the saved vendor dump sfp-linux_slot0.bin (read-only), not from a live stick.
+  Vendor dump MD5: e037da0721eafa108b0956788930cae3
+  Languages embedded in the image: ru
+  Identity in image: none (no GPON serial, PLOAM password, LOID, MAC or password hash)
+
+Safety boundary
+  Building and packaging only. No firmware write or reboot has been performed.
+  Verify SHA256SUMS and review the installer dry-run before flashing.

@@ -1,0 +1,28 @@
+Release: 2026-12-28_2247-MSK_Peter-Pon-r710_OpenWrt-SNAPSHOT-r39658-228299a66a-k6.18.68_G-010S-A
+Module: Nokia G-010S-A
+Created: 2026-12-28 23:02:03 +03:00
+
+Firmware
+  Peter-Pon tag: r710 (commit e9c2048192b1be58021dfcf28c83ad3193af1c66)
+  Image: openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin
+  Image bytes: 7078540
+  Image SHA256: 7b9bc1c73a921c602ce1e1820eb68dac1969946239ecbedb2dafd758c4ebac46
+  Installer SHA256: 4d34377a1e9b5f134cfba7b116e7a6584ae9d97bc3ffa2807f205ab953a326b0
+  Built UTC: 2026-12-28T20:00:22Z
+  Management address: 192.168.1.1
+  Languages in the image: ru
+
+This module
+  Status: experimental
+  First install: g010sa.sh convert (flash conversion, UART recommended)
+  Serial adapter needed: True
+
+Build
+  Docker image: ubuntu:22.04 (present before run: True, pulled: False)
+  Docker volume: ppbuild (present before run: True, tree prepared: True)
+  Build duration: 749 s
+  Jobs: 12
+
+Result
+  Files: 12, total 7,9 MB
+  Firmware write performed: no

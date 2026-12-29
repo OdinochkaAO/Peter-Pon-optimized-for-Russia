@@ -1,0 +1,26 @@
+# Huawei SmartAX MA5671A - build 2026-12-29_r710_MA5671A
+
+Module: Huawei SmartAX MA5671A (Lantiq FALC ON)
+Status in Peter-Pon: supported
+
+## Contents
+
+| Path | Bytes | SHA-256 |
+|---|---|---|
+| `firmware/build.log` | 12416 | `d880ad8cc05110b5beddc57b76bb5f44f83338eae46b1eb6a081ece6555978e8` |
+| `firmware/BUILD_EXIT_CODE` | 2 | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
+| `firmware/BUILD-INFO.txt` | 788 | `1aa400362113a262f8a7af861b5da89b8b37612fcd5db462670c2c6c5b66f81c` |
+| `firmware/install.sh` | 100259 | `4d34377a1e9b5f134cfba7b116e7a6584ae9d97bc3ffa2807f205ab953a326b0` |
+| `firmware/languages/luci-i18n-peterpon-ru-710-r1.apk` | 879192 | `95a7900f7066675f16efe446dc9fda5c3e9d0f505f9347f5fd931082ae0d42f9` |
+| `firmware/openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin` | 7078540 | `6cd670bcf637f80716baf5f0d42d4fdb68bbc744a5134334a442ff5c927ac550` |
+| `firmware/SOURCE-INFO.txt` | 1287 | `6b186bb84b845428d4df7b5e626f6c3f259cd4c276a105aea25ccd3df644b32c` |
+
+## Where the rest is
+
+- Guides (backup, install, setup, update through the web UI, recovery, serial console): `..\documentation\` - one set for all builds.
+- Backups of your stick (flash dumps, identity values) are never part of a build: make them yourself and keep them outside this folder (see `..\documentation\01-backup.md`).
+
+## Safety
+
+A build is produced and packaged only. No firmware write and no reboot of any stick is ever done by the pipeline.
+Verify `firmware\SHA256SUMS`, review the installer dry-run, then flash.
