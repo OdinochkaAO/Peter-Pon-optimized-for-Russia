@@ -28,7 +28,7 @@ fw_printenv committed_image image0_is_valid image1_is_valid max_kernel_size     
 cat /proc/mtd                                                                    # какие области есть
 ```
 
-**Запустить другой слот** (работает с любой прошивки и из любого слота):
+**Запустить другой слот** (работает с любой прошивкой и из любого слота):
 
 ```sh
 fw_setenv committed_image 0        # 0 — слот с 0xC0000, 1 — слот с 0x800000
