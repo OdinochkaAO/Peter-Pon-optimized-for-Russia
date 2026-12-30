@@ -2,7 +2,7 @@
 
 > Это сборки проекта [Peter-Pon](https://github.com/metal-stress/peter-pon-openwrt-falcon) (команда metal-stress; огромное спасибо авторам). Прошивка предоставляется «как есть», без гарантий и обязательств, см. [README](README.md).
 
-Запись добавляется автоматически при появлении новой сборки; новые записи сверху. В каждой записи — версия проекта, контрольные суммы образа и заметки выпуска исходного проекта (на английском, без перевода). В репозитории хранятся последние 5 сборок каждой модели; более ранние остались в истории git.
+Запись добавляется автоматически при появлении новой сборки; новые записи сверху. В каждой записи — версия проекта, контрольные суммы образа и заметки выпуска исходного проекта в переводе на русский (перевод выполнен языковой моделью, возможны неточности; ссылка на оригинал — в каждой записи). В репозитории хранятся последние 5 сборок каждой модели; более ранние остались в истории git.
 
 ---
 
@@ -16,40 +16,38 @@
 - **Отличия от исходного проекта:** адрес управления по умолчанию `192.168.1.10` вместо `192.168.1.1` (внимание: конфликт IP-адресов, см. README); русский язык встроен в образ.
 - **Повторная сборка версии `r710`** (та же метка исходного проекта): образ отличается от предыдущего (другая контрольная сумма).
 
-<details>
-<summary>Заметки выпуска Peter-Pon r710 (оригинал на английском)</summary>
+### Что изменилось в Peter-Pon r710
 
-#### New since r709
+*Заметки выпуска исходного проекта в переводе на русский. Перевод выполнен языковой моделью, возможны неточности; [оригинал на английском](https://github.com/metal-stress/peter-pon-openwrt-falcon/releases/tag/r710).*
 
-#### New
+#### Что нового с r709
 
-- For routers whose internal bus locks up with the module fitted (UniFi): "Module Data for the Router" has a third choice, Identity only. A hardware part of the chip answers the router and leaves the router's other devices alone. The router recognises the module, but reads no live values.
-- Installing is simpler. The installers for Windows, macOS and Linux are at the top of the release: unpack it, start yours, follow the pages. It finds the module by itself, uses the release it lies in, and says what to check when no module answers.
-- ponfigurator installs on a Zyxel PMG3000-D20B with the vendor's firmware by itself: detection, backup, conversion and the way back, over the module's own login menu. The module keeps its address. Tried on a simulated module only.
-- New ONT models: TP-Link XC220-G3v (the Dom.ru firmware) and ZTE ZXHN F5716G. Choose them by name; no line has used them yet.
+#### Новое
 
-#### Fixed
+- Для маршрутизаторов, у которых внутренняя шина зависает при установленном модуле (UniFi): у пункта «Данные модуля для маршрутизатора» появился третий вариант — «Только идентификация». Аппаратная часть микросхемы отвечает маршрутизатору и не затрагивает остальные устройства маршрутизатора. Маршрутизатор распознаёт модуль, но не читает текущих значений.
+- Установка стала проще. Установщики для Windows, macOS и Linux лежат в начале выпуска: распакуйте его, запустите свой и следуйте страницам. Он сам находит модуль, использует выпуск, в котором лежит, и подсказывает, что проверить, если ни один модуль не отвечает.
+- ponfigurator сам устанавливает прошивку на Zyxel PMG3000-D20B со штатной прошивкой производителя: обнаружение, резервная копия, преобразование и путь назад — через собственное меню входа модуля. Модуль сохраняет свой адрес. Проверено только на имитации модуля.
+- Новые модели ONT: TP-Link XC220-G3v (прошивка Dom.ru) и ZTE ZXHN F5716G. Выбирайте их по названию; пока ни одна линия их не использовала.
 
-- MEO FGW5 (GR241) model: in r709 the line came up but no service worked, no internet and no TV. The model called values read-only that the operator's equipment has to write.
-- Uploads no longer raise the latency on routers with hardware acceleration (since r704 the router was held back without a packet ever being dropped). Far uploads stay fast.
-- GPON > Connection, last-resort settings of the link to the router (its speed, holding the router back): the change went back after five minutes without a word. The page now keeps it as soon as it reaches the module again; one that cuts you off still goes back by itself.
-- GPON, "Report to the project": signing in to GitHub works again. GitHub changed its certificates in December 2026.
-- The start value the module remembers for an operator's equipment now takes effect at a start. Until now it was ignored after a wait of 3 seconds, and the first upload packets could be lost.
-- GPON > Optical Calibration on a Zyxel PMG3000-D20B: the page said "missing" although the module had read its calibration.
-- Without expert mode, ONU Configuration did not list changed settings of the module's EEPROM.
-- VNPT iGate GW020H and GW040H: one part of what the operator's equipment reads (power management) now has the original's values.
-- Nokia G-010S-A: a converted module on which the community firmware had changed how the boot loader chooses the image is upgraded without a command over SSH. ponfigurator and install.sh put that boot setting right themselves.
-- Nokia G-010S-A: a module with a boot loader of 2017 is called by its own name. r709 called it a G-010S-P; only the name was wrong.
-- ponfigurator starts with your own language for the module's pages when the module has none set. Until now English was chosen, and the pages went back to English after a reset to defaults.
-- ponfigurator names the flash chip of modules with a Macronix MX25L128, and says where a firmware file (.bin) goes when you give it one instead of the release.
+#### Исправлено
 
-#### Changed
+- Модель MEO FGW5 (GR241): в r709 линия поднималась, но ни одна услуга не работала — ни интернет, ни ТВ. Модель объявляла доступными только для чтения значения, которые оборудование оператора должно записывать.
+- Исходящая передача больше не увеличивает задержку на маршрутизаторах с аппаратным ускорением (начиная с r704 маршрутизатор притормаживался, хотя ни один пакет не терялся). Далёкие исходящие передачи остаются быстрыми.
+- GPON > Подключение, настройки на крайний случай для линии к маршрутизатору (её скорость, удержание маршрутизатора): изменение возвращалось через пять минут без всякого сообщения. Теперь страница сохраняет его, как только снова достигает модуля; изменение, которое отрезает вас от модуля, по-прежнему откатывается само.
+- GPON, «Сообщить проекту»: вход в GitHub снова работает. В декабре 2026 года GitHub сменил свои сертификаты.
+- Стартовое значение, которое модуль запоминает для оборудования оператора, теперь действует при запуске. Раньше оно игнорировалось после ожидания в 3 секунды, и первые пакеты исходящей передачи могли теряться.
+- GPON > Калибровка оптики на Zyxel PMG3000-D20B: страница писала «отсутствует», хотя модуль прочитал свою калибровку.
+- Без режима эксперта страница «Настройка ONU» не перечисляла изменённые настройки EEPROM модуля.
+- VNPT iGate GW020H и GW040H: одна из частей того, что читает оборудование оператора (управление питанием), теперь имеет значения оригинала.
+- Nokia G-010S-A: преобразованный модуль, у которого прошивка сообщества изменила способ выбора образа загрузчиком, обновляется без команды по SSH. ponfigurator и install.sh сами исправляют эту настройку загрузчика.
+- Nokia G-010S-A: модуль с загрузчиком 2017 года теперь называется своим именем. В r709 он назывался G-010S-P; неверным было только название.
+- ponfigurator запускается с вашим языком для страниц модуля, если на модуле язык не задан. Раньше выбирался английский, и после сброса к заводским настройкам страницы возвращались к английскому.
+- ponfigurator называет микросхему flash модулей с Macronix MX25L128 и говорит, куда кладётся файл прошивки (.bin), если вы указали его вместо выпуска.
 
-- ponfigurator's command "language" is gone: a language it added was lost with a reset to defaults. "install --language" builds the languages into the firmware, where they stay.
-- The module's pages in Russian: 112 texts read better, from a user's review.
+#### Изменено
 
-
-</details>
+- Команды «language» в ponfigurator больше нет: добавленный ею язык терялся при сбросе к заводским настройкам. «install --language» встраивает языки в прошивку, где они остаются.
+- Страницы модуля на русском: 112 текстов теперь читаются лучше — по отзыву пользователя.
 
 ---
 
@@ -63,40 +61,38 @@
 - **Отличия от исходного проекта:** адрес управления по умолчанию `192.168.1.10` вместо `192.168.1.1` (внимание: конфликт IP-адресов, см. README); русский язык встроен в образ.
 - **Предыдущая запись в журнале:** `r709`; [что изменилось в исходном проекте между `r709` и `r710`](https://github.com/metal-stress/peter-pon-openwrt-falcon/compare/r709...r710).
 
-<details>
-<summary>Заметки выпуска Peter-Pon r710 (оригинал на английском)</summary>
+### Что изменилось в Peter-Pon r710
 
-#### New since r709
+*Заметки выпуска исходного проекта в переводе на русский. Перевод выполнен языковой моделью, возможны неточности; [оригинал на английском](https://github.com/metal-stress/peter-pon-openwrt-falcon/releases/tag/r710).*
 
-#### New
+#### Что нового с r709
 
-- For routers whose internal bus locks up with the module fitted (UniFi): "Module Data for the Router" has a third choice, Identity only. A hardware part of the chip answers the router and leaves the router's other devices alone. The router recognises the module, but reads no live values.
-- Installing is simpler. The installers for Windows, macOS and Linux are at the top of the release: unpack it, start yours, follow the pages. It finds the module by itself, uses the release it lies in, and says what to check when no module answers.
-- ponfigurator installs on a Zyxel PMG3000-D20B with the vendor's firmware by itself: detection, backup, conversion and the way back, over the module's own login menu. The module keeps its address. Tried on a simulated module only.
-- New ONT models: TP-Link XC220-G3v (the Dom.ru firmware) and ZTE ZXHN F5716G. Choose them by name; no line has used them yet.
+#### Новое
 
-#### Fixed
+- Для маршрутизаторов, у которых внутренняя шина зависает при установленном модуле (UniFi): у пункта «Данные модуля для маршрутизатора» появился третий вариант — «Только идентификация». Аппаратная часть микросхемы отвечает маршрутизатору и не затрагивает остальные устройства маршрутизатора. Маршрутизатор распознаёт модуль, но не читает текущих значений.
+- Установка стала проще. Установщики для Windows, macOS и Linux лежат в начале выпуска: распакуйте его, запустите свой и следуйте страницам. Он сам находит модуль, использует выпуск, в котором лежит, и подсказывает, что проверить, если ни один модуль не отвечает.
+- ponfigurator сам устанавливает прошивку на Zyxel PMG3000-D20B со штатной прошивкой производителя: обнаружение, резервная копия, преобразование и путь назад — через собственное меню входа модуля. Модуль сохраняет свой адрес. Проверено только на имитации модуля.
+- Новые модели ONT: TP-Link XC220-G3v (прошивка Dom.ru) и ZTE ZXHN F5716G. Выбирайте их по названию; пока ни одна линия их не использовала.
 
-- MEO FGW5 (GR241) model: in r709 the line came up but no service worked, no internet and no TV. The model called values read-only that the operator's equipment has to write.
-- Uploads no longer raise the latency on routers with hardware acceleration (since r704 the router was held back without a packet ever being dropped). Far uploads stay fast.
-- GPON > Connection, last-resort settings of the link to the router (its speed, holding the router back): the change went back after five minutes without a word. The page now keeps it as soon as it reaches the module again; one that cuts you off still goes back by itself.
-- GPON, "Report to the project": signing in to GitHub works again. GitHub changed its certificates in December 2026.
-- The start value the module remembers for an operator's equipment now takes effect at a start. Until now it was ignored after a wait of 3 seconds, and the first upload packets could be lost.
-- GPON > Optical Calibration on a Zyxel PMG3000-D20B: the page said "missing" although the module had read its calibration.
-- Without expert mode, ONU Configuration did not list changed settings of the module's EEPROM.
-- VNPT iGate GW020H and GW040H: one part of what the operator's equipment reads (power management) now has the original's values.
-- Nokia G-010S-A: a converted module on which the community firmware had changed how the boot loader chooses the image is upgraded without a command over SSH. ponfigurator and install.sh put that boot setting right themselves.
-- Nokia G-010S-A: a module with a boot loader of 2017 is called by its own name. r709 called it a G-010S-P; only the name was wrong.
-- ponfigurator starts with your own language for the module's pages when the module has none set. Until now English was chosen, and the pages went back to English after a reset to defaults.
-- ponfigurator names the flash chip of modules with a Macronix MX25L128, and says where a firmware file (.bin) goes when you give it one instead of the release.
+#### Исправлено
 
-#### Changed
+- Модель MEO FGW5 (GR241): в r709 линия поднималась, но ни одна услуга не работала — ни интернет, ни ТВ. Модель объявляла доступными только для чтения значения, которые оборудование оператора должно записывать.
+- Исходящая передача больше не увеличивает задержку на маршрутизаторах с аппаратным ускорением (начиная с r704 маршрутизатор притормаживался, хотя ни один пакет не терялся). Далёкие исходящие передачи остаются быстрыми.
+- GPON > Подключение, настройки на крайний случай для линии к маршрутизатору (её скорость, удержание маршрутизатора): изменение возвращалось через пять минут без всякого сообщения. Теперь страница сохраняет его, как только снова достигает модуля; изменение, которое отрезает вас от модуля, по-прежнему откатывается само.
+- GPON, «Сообщить проекту»: вход в GitHub снова работает. В декабре 2026 года GitHub сменил свои сертификаты.
+- Стартовое значение, которое модуль запоминает для оборудования оператора, теперь действует при запуске. Раньше оно игнорировалось после ожидания в 3 секунды, и первые пакеты исходящей передачи могли теряться.
+- GPON > Калибровка оптики на Zyxel PMG3000-D20B: страница писала «отсутствует», хотя модуль прочитал свою калибровку.
+- Без режима эксперта страница «Настройка ONU» не перечисляла изменённые настройки EEPROM модуля.
+- VNPT iGate GW020H и GW040H: одна из частей того, что читает оборудование оператора (управление питанием), теперь имеет значения оригинала.
+- Nokia G-010S-A: преобразованный модуль, у которого прошивка сообщества изменила способ выбора образа загрузчиком, обновляется без команды по SSH. ponfigurator и install.sh сами исправляют эту настройку загрузчика.
+- Nokia G-010S-A: модуль с загрузчиком 2017 года теперь называется своим именем. В r709 он назывался G-010S-P; неверным было только название.
+- ponfigurator запускается с вашим языком для страниц модуля, если на модуле язык не задан. Раньше выбирался английский, и после сброса к заводским настройкам страницы возвращались к английскому.
+- ponfigurator называет микросхему flash модулей с Macronix MX25L128 и говорит, куда кладётся файл прошивки (.bin), если вы указали его вместо выпуска.
 
-- ponfigurator's command "language" is gone: a language it added was lost with a reset to defaults. "install --language" builds the languages into the firmware, where they stay.
-- The module's pages in Russian: 112 texts read better, from a user's review.
+#### Изменено
 
-
-</details>
+- Команды «language» в ponfigurator больше нет: добавленный ею язык терялся при сбросе к заводским настройкам. «install --language» встраивает языки в прошивку, где они остаются.
+- Страницы модуля на русском: 112 текстов теперь читаются лучше — по отзыву пользователя.
 
 ---
 
@@ -110,84 +106,81 @@
 - **Отличия от исходного проекта:** адрес управления по умолчанию `192.168.1.10` вместо `192.168.1.1` (внимание: конфликт IP-адресов, см. README); русский язык встроен в образ.
 - **Повторная сборка версии `r709`** (та же метка исходного проекта): образ идентичен предыдущему.
 
-<details>
-<summary>Заметки выпуска Peter-Pon r709 (оригинал на английском)</summary>
+### Что изменилось в Peter-Pon r709
 
-#### New since r708
+*Заметки выпуска исходного проекта в переводе на русский. Перевод выполнен языковой моделью, возможны неточности; [оригинал на английском](https://github.com/metal-stress/peter-pon-openwrt-falcon/releases/tag/r709).*
 
-#### Read this before upgrading
+#### Что нового с r708
 
-- r702 to r706 can wear out a weak flash block. When the flash could not store the copy of the module's EEPROM, these releases tried again every 30 seconds, without end, each time erasing the same block. Only modules on which that write fails are affected; on a Zyxel PMG3000-D20B it can cost the settings themselves. README.txt says how to check, what it can lead to and what to do.
-- Still on r703 or earlier? Please upgrade now. The web server in those releases has a critical security fault (OpenWrt advisory GHSA-788h-w5m4-j5xv): anyone who can open the module's web page can take the module over, without a password. r704 and later have the fix.
-- From r685 to r708: your settings are kept.
-- From r684 or earlier: older identity settings are no longer read; set the identity again in a custom profile. Do not share a profile or a PON Logger report made by r682 or earlier without looking at it.
-- Coming from r703 or earlier: the U-Boot variable sgmii\_mode is no longer read; choose the link speed in GPON > Connection > Last-resort settings. Zyxel PMG3000-D20B: use only the pmg3000.sh of r704 or later.
-- You chose one of the ONT models listed under "ONT models" below? What the operator's equipment reads from the module has changed, so your line may behave differently.
+#### Прочтите перед обновлением
 
-#### New
+- Выпуски r702–r706 могут износить слабый блок flash-памяти. Если во flash не удавалось сохранить копию EEPROM модуля, эти выпуски повторяли попытку каждые 30 секунд бесконечно, каждый раз стирая один и тот же блок. Затронуты только модули, на которых эта запись не удаётся; на Zyxel PMG3000-D20B это может стоить даже самих настроек. В README.txt написано, как проверить, к чему это может привести и что делать.
+- Всё ещё на r703 или старше? Обновитесь сейчас. В веб-сервере этих выпусков есть критическая уязвимость (сообщение OpenWrt GHSA-788h-w5m4-j5xv): любой, кто может открыть веб-страницу модуля, может захватить модуль без пароля. В r704 и новее это исправлено.
+- С r685 до r708: ваши настройки сохраняются.
+- С r684 и старше: прежние настройки идентификации больше не читаются; задайте идентификацию заново в собственном профиле. Не делитесь профилем или отчётом PON Logger, созданным в r682 и старше, не просмотрев их.
+- Если вы переходите с r703 или старше: переменная U-Boot sgmii\_mode больше не читается; скорость линии выбирается в GPON > Подключение > Настройки на крайний случай. Zyxel PMG3000-D20B: используйте только pmg3000.sh из r704 или новее.
+- Вы выбрали одну из моделей ONT, перечисленных ниже в разделе «Модели ONT»? То, что оборудование оператора читает из модуля, изменилось, поэтому линия может вести себя иначе.
 
-- Releases are signed from this one on. Before an upgrade the module says whose the firmware file is: signed by the project, not signed (your own build, or a file with a language built in), or changed after it was signed. Nothing is refused for it. ponfigurator checks the whole release the same way.
-- ponfigurator builds languages of the web pages into the firmware, one or several, while it installs or as a file of its own. They are there from the first start and stay after a reset to defaults, and an upgrade with ponfigurator takes them along. The separate add-languages program is gone.
-- ponfigurator itself speaks seven more languages, has a Browse button for folders, and gives every backup a folder of its own, by module and date.
-- GPON > ONU Configuration > Module EEPROM: "Module Data for the Router" can be switched off, for routers whose internal I2C bus locks up with the module fitted (reported with UniFi). The router then reads nothing from the module and may need its port speed set by hand. Whether this cures the lock-up is not known yet: tell us.
-- PON Logger: a report without personal data can now be followed. Each hidden value has a name that stays the same through the whole report, such as \<private-ip-2>, and the report says whether the serial or LOID in use is the one you set. The values themselves cannot be recovered.
-- New ONT models: Zyxel PMG3000-D20B (V1.00 and V2.50), AVM FRITZ!Box 5530 Fiber, VNPT iGate GW020H and GW040H. Choose them by name; no line has used them yet. TP-Link XZ000-G7 is now known by its identity.
+#### Новое
 
-#### ONT models
+- Начиная с этого выпуска выпуски подписываются. Перед обновлением модуль сообщает, чей это файл прошивки: подписан проектом, не подписан (ваша собственная сборка или файл со встроенным языком) или изменён после подписания. Из-за этого ничего не запрещается. ponfigurator проверяет весь выпуск так же.
+- ponfigurator встраивает языки веб-страниц в прошивку — один или несколько — при установке или отдельным файлом. Они есть с первого запуска и остаются после сброса к заводским настройкам, а обновление через ponfigurator переносит их с собой. Отдельной программы добавления языков больше нет.
+- Сам ponfigurator теперь говорит ещё на семи языках, получил кнопку «Обзор» для папок и создаёт для каждой резервной копии отдельную папку — по модулю и дате.
+- GPON > Настройка ONU > EEPROM модуля: «Данные модуля для маршрутизатора» можно отключить — для маршрутизаторов, у которых внутренняя шина I2C зависает при установленном модуле (сообщалось для UniFi). Тогда маршрутизатор ничего не читает из модуля, и скорость порта может понадобиться задать вручную. Помогает ли это от зависания — пока неизвестно: сообщите нам.
+- PON Logger: отчёт без личных данных теперь можно читать. У каждого скрытого значения есть имя, остающееся одним и тем же во всём отчёте, например \<private-ip-2>, и отчёт говорит, совпадают ли используемые серийный номер или LOID с теми, что задали вы. Сами значения восстановить нельзя.
+- Новые модели ONT: Zyxel PMG3000-D20B (V1.00 и V2.50), AVM FRITZ!Box 5530 Fiber, VNPT iGate GW020H и GW040H. Выбирайте их по названию; пока ни одна линия их не использовала. TP-Link XZ000-G7 теперь известен по своей идентификации.
 
+#### Модели ONT
 
-Sixteen models are now made from the original's own firmware. What the operator's equipment reads differently:
+Шестнадцать моделей теперь создаются из собственной прошивки оригинала. Что оборудование оператора читает иначе:
 
-- Every model now says what it knows of its names. For 17 entries and 7 models the module used to send its own equipment id. Most have the original's now. Where it is not known the field goes out empty and the page says so: type the value of the operator's ONT.
-- The two entries "Huawei F600WV5.0" were ONTs made for VNPT. An earlier choice is kept and now presents the complete VNPT iGate GW020H or GW040H.
-- Zyxel PMG3000-D20B, CWTC GN630V and SK-G7220: the vendor id is the first four letters of the serial number in use, as the originals make it.
-- Leox LXT-010S-H, AFM0003TIM, TP-Link XZ005-G6, D-Link DPN-FX3060V and Electra G22: downloads in a VLAN pass with any priority, as in the originals.
-- Models with several IP hosts (ZTE among them): only the first one shows the module's address, the others answer as the original's.
-- Nokia G-010G-R: 10 traffic schedulers instead of 8, the original's response time, and its Ethernet card type towards equipment that is not Nokia's.
-- Nokia G-010G-D: the original's complete list and answers, among them the queue settings, the requests it refuses, and a LAN port shown as locked until the operator unlocks it (the router's port stays up).
-- MEO GR141DG: the Ethernet port's state, the access rights, the default values and the response time.
-- MEO FGW5 (GR241AG): the full equipment id; the change counter moves when the original's does.
-- MEO FGW6 (GR141IG): the port state, the response time and the optical levels.
-- Altice Labs ONT7-SFU GS0100GH and GS0110GH: no 802.1X and voice settings any more, which this ONT does not have.
-- Sercomm FGS202: 8 upstream containers instead of 31, and the port's 802.1X entry.
-- ZTE F601 and F6600P: every start value, the port capability and the TR-069 state; the F6600P's telephone and wireless entries too.
-- D-Link DPN-FX3060V: all four Ethernet ports, the queues, the schedulers and the port card's version text.
-- Huawei HG8010H, HG8240H and EG8145V5: the equipment id, the product code, the OMCI version and more fixed values, where zeros or the module's own were read before. The EG8145V5 is one entry in the list instead of two; an earlier choice is kept.
-- Huawei HG8240H5: its own four LAN ports, two telephone ports and list of entries, instead of the module's single port.
-- Huawei MA5671A (its own firmware): one entry the original does not know is now refused.
-- Every model with several LAN ports: a VLAN rule on any of them is accepted, and when the operator locks a port that carries no service, the router's port stays up.
+- Каждая модель теперь сообщает всё, что знает о своих названиях. Для 17 записей и 7 моделей модуль раньше отправлял собственный идентификатор оборудования. У большинства теперь идентификатор оригинала. Там, где он неизвестен, поле уходит пустым, и страница сообщает об этом: введите значение с ONT оператора.
+- Две записи «Huawei F600WV5.0» были ONT, сделанными для VNPT. Прежний выбор сохраняется и теперь представляет полный VNPT iGate GW020H или GW040H.
+- Zyxel PMG3000-D20B, CWTC GN630V и SK-G7220: идентификатор производителя — первые четыре буквы используемого серийного номера, как это делают оригиналы.
+- Leox LXT-010S-H, AFM0003TIM, TP-Link XZ005-G6, D-Link DPN-FX3060V и Electra G22: трафик загрузки в VLAN проходит с любым приоритетом, как в оригиналах.
+- Модели с несколькими IP-хостами (среди них ZTE): адрес модуля показывает только первый, остальные отвечают, как у оригинала.
+- Nokia G-010G-R: 10 планировщиков трафика вместо 8, время отклика как у оригинала и тип его карты Ethernet по отношению к оборудованию не Nokia.
+- Nokia G-010G-D: полный список и ответы оригинала, в том числе настройки очередей, запросы, которые он отклоняет, и LAN-порт, показываемый заблокированным, пока оператор его не разблокирует (порт маршрутизатора остаётся включённым).
+- MEO GR141DG: состояние порта Ethernet, права доступа, значения по умолчанию и время отклика.
+- MEO FGW5 (GR241AG): полный идентификатор оборудования; счётчик изменений сдвигается тогда же, когда у оригинала.
+- MEO FGW6 (GR141IG): состояние порта, время отклика и оптические уровни.
+- Altice Labs ONT7-SFU GS0100GH и GS0110GH: больше нет настроек 802.1X и голоса, которых у этого ONT нет.
+- Sercomm FGS202: 8 контейнеров восходящего потока вместо 31 и запись 802.1X для порта.
+- ZTE F601 и F6600P: все стартовые значения, возможности порта и состояние TR-069; у F6600P также записи телефона и беспроводной сети.
+- D-Link DPN-FX3060V: все четыре порта Ethernet, очереди, планировщики и текст версии карты порта.
+- Huawei HG8010H, HG8240H и EG8145V5: идентификатор оборудования, код продукта, версия OMCI и другие фиксированные значения там, где раньше читались нули или собственные значения модуля. EG8145V5 теперь одна запись в списке вместо двух; прежний выбор сохраняется.
+- Huawei HG8240H5: собственные четыре LAN-порта, два телефонных порта и список записей вместо единственного порта модуля.
+- Huawei MA5671A (собственная прошивка): одна запись, которой оригинал не знает, теперь отклоняется.
+- Каждая модель с несколькими LAN-портами: правило VLAN принимается на любом из них, а когда оператор блокирует порт, не несущий услуг, порт маршрутизатора остаётся включённым.
 
-#### Fixed
+#### Исправлено
 
-- A router port at 1 Gbit/s: uploads no longer lose packets in the module (since r704 this worked at 2.5 Gbit/s only), and the queue for downloads is twice as long. Measured on one 1000/400 line: uploads 350 to 370 Mbit/s instead of 180 to 280, downloads about a quarter faster.
-- Modules with an EEPROM chip of their own (Nokia G-010S-A) in a cage that does not pull the signal lines up, such as some media converters: the pages showed values the chip does not hold (LANTIQ, January 2014). The module now finds the chip there too, and its values can be stored. While it is not known who answers the router, the pages say so.
-- ponfigurator said "The connection to the module was lost" after upgrades that had gone well. It now waits for the restart and says which release runs.
-- Internet, TV or management that the operator set up for another port of the original ONT now reaches the router, with the operator's VLAN. Until now the module dropped it.
-- On lines where the operator leaves the download traffic as it is, your own VLAN choice for a service (another VLAN, untagged, or not delivered) now works.
-- The router's reads of the module's data (name, speed, temperature) are answered much more reliably, above all while the module is busy or has just started. At the start the module gives way at once when the router is already reading.
-- After a reset by the operator's equipment, the module again reports whether the router's port is up, and at which speed.
-- After a change of the operator's equipment the module registers again at once.
-- A damaged file in the list of ONT models no longer stops the GPON service: only that model is lost, and the list says so.
-- The Connection page lists each upload limit with its VLAN, and warns only when the highest one is low.
-- A setting the module refuses is named in the log when you apply it, not only at the next start.
-- The module remembers when its flash did not take the boot settings at the first try, and the connection assistant says so.
-- GPON > Flash: checking a firmware slot takes about ten seconds. In r708 it ran for two minutes and then said that the check was not complete.
-- OMCI log: the values of long answers (extended messages) were shown wrong.
-- Pages in Arabic, Russian or Chinese could show either of two translations of the same text. Each text now has one.
-- About 140 texts of OpenWrt's own pages that were still English in one or more languages are translated.
-- ponfigurator no longer waits up to 40 seconds behind an unused browser connection.
-- Building from source works on Debian and Ubuntu again (r708 did not).
+- Порт маршрутизатора на 1 Гбит/с: исходящая передача больше не теряет пакеты в модуле (начиная с r704 это работало только на 2,5 Гбит/с), а очередь для загрузки вдвое длиннее. Измерено на одной линии 1000/400: исходящая передача 350–370 Мбит/с вместо 180–280, загрузка примерно на четверть быстрее.
+- Модули с собственной микросхемой EEPROM (Nokia G-010S-A) в клетке, не подтягивающей сигнальные линии, например в некоторых медиаконвертерах: страницы показывали значения, которых в микросхеме нет (LANTIQ, январь 2014). Теперь модуль находит микросхему и там, и её значения можно сохранять. Пока неизвестно, кто отвечает маршрутизатору, страницы сообщают об этом.
+- ponfigurator писал «Соединение с модулем потеряно» после обновлений, прошедших успешно. Теперь он ждёт перезапуска и сообщает, какой выпуск работает.
+- Интернет, ТВ или управление, которые оператор настроил для другого порта оригинального ONT, теперь доходят до маршрутизатора вместе с VLAN оператора. До этого модуль их отбрасывал.
+- На линиях, где оператор оставляет трафик загрузки как есть, ваш собственный выбор VLAN для услуги (другой VLAN, без тега или не доставлять) теперь работает.
+- Чтения маршрутизатором данных модуля (название, скорость, температура) теперь обслуживаются гораздо надёжнее, прежде всего когда модуль занят или только что запустился. При запуске модуль сразу уступает, если маршрутизатор уже читает.
+- После сброса оборудованием оператора модуль снова сообщает, включён ли порт маршрутизатора и на какой скорости.
+- После смены оборудования оператора модуль сразу регистрируется заново.
+- Повреждённый файл в списке моделей ONT больше не останавливает службу GPON: теряется только эта модель, а список сообщает об этом.
+- Страница «Подключение» перечисляет каждый предел исходящей скорости вместе с его VLAN и предупреждает, только когда самый высокий из них мал.
+- Настройка, которую модуль отклоняет, называется в журнале при применении, а не только при следующем запуске.
+- Модуль запоминает, если flash не приняла настройки загрузчика с первой попытки, и помощник подключения сообщает об этом.
+- GPON > Флеш-память: проверка слота прошивки занимает около десяти секунд. В r708 она шла две минуты, а затем сообщала, что проверка не завершена.
+- Журнал OMCI: значения длинных ответов (расширенные сообщения) показывались неверно.
+- Страницы на арабском, русском или китайском могли показывать один из двух переводов одного и того же текста. Теперь у каждого текста один перевод.
+- Переведено около 140 текстов собственных страниц OpenWrt, остававшихся на английском в одном или нескольких языках.
+- ponfigurator больше не ждёт до 40 секунд из-за неиспользуемого соединения браузера.
+- Сборка из исходного кода снова работает на Debian и Ubuntu (r708 не собирался).
 
-#### Changed
+#### Изменено
 
-- When the operator's equipment sends its restart command, the module first signs in again, which costs a few seconds of internet. It restarts only when the command comes again within five minutes or the line does not come back within three. The connection assistant says when the command comes again and again.
-- The web pages ask the module for much less. What is the same on every module is fetched once per version and kept by the browser, and an open Connection page fetches only what has changed.
-- The web interface's base (LuCI) is at OpenWrt's version of 24 December 2026.
-- A profile you downloaded from an older version is still accepted. If its model has been replaced by a newer one, your own values are kept and used on the new one.
-- TP-Link XZ000-G3: the original's OMCI version (160 instead of 128).
-
-
-</details>
+- Когда оборудование оператора присылает команду перезапуска, модуль сначала заново входит в сеть, что стоит нескольких секунд интернета. Он перезапускается, только если команда приходит снова в течение пяти минут или линия не восстанавливается за три. Помощник подключения сообщает, когда команда приходит раз за разом.
+- Веб-страницы запрашивают у модуля гораздо меньше. То, что одинаково на каждом модуле, загружается один раз на версию и хранится браузером, а открытая страница «Подключение» загружает только то, что изменилось.
+- Основа веб-интерфейса (LuCI) — версия OpenWrt от 24 декабря 2026 года.
+- Профиль, скачанный из более старой версии, по-прежнему принимается. Если его модель заменена более новой, ваши собственные значения сохраняются и применяются к новой.
+- TP-Link XZ000-G3: версия OMCI оригинала (160 вместо 128).
 
 ---
 
@@ -201,84 +194,81 @@ Sixteen models are now made from the original's own firmware. What the operator'
 - **Отличия от исходного проекта:** адрес управления по умолчанию `192.168.1.10` вместо `192.168.1.1` (внимание: конфликт IP-адресов, см. README); русский язык встроен в образ.
 - **Предыдущая запись в журнале:** `r708`; [что изменилось в исходном проекте между `r708` и `r709`](https://github.com/metal-stress/peter-pon-openwrt-falcon/compare/r708...r709).
 
-<details>
-<summary>Заметки выпуска Peter-Pon r709 (оригинал на английском)</summary>
+### Что изменилось в Peter-Pon r709
 
-#### New since r708
+*Заметки выпуска исходного проекта в переводе на русский. Перевод выполнен языковой моделью, возможны неточности; [оригинал на английском](https://github.com/metal-stress/peter-pon-openwrt-falcon/releases/tag/r709).*
 
-#### Read this before upgrading
+#### Что нового с r708
 
-- r702 to r706 can wear out a weak flash block. When the flash could not store the copy of the module's EEPROM, these releases tried again every 30 seconds, without end, each time erasing the same block. Only modules on which that write fails are affected; on a Zyxel PMG3000-D20B it can cost the settings themselves. README.txt says how to check, what it can lead to and what to do.
-- Still on r703 or earlier? Please upgrade now. The web server in those releases has a critical security fault (OpenWrt advisory GHSA-788h-w5m4-j5xv): anyone who can open the module's web page can take the module over, without a password. r704 and later have the fix.
-- From r685 to r708: your settings are kept.
-- From r684 or earlier: older identity settings are no longer read; set the identity again in a custom profile. Do not share a profile or a PON Logger report made by r682 or earlier without looking at it.
-- Coming from r703 or earlier: the U-Boot variable sgmii\_mode is no longer read; choose the link speed in GPON > Connection > Last-resort settings. Zyxel PMG3000-D20B: use only the pmg3000.sh of r704 or later.
-- You chose one of the ONT models listed under "ONT models" below? What the operator's equipment reads from the module has changed, so your line may behave differently.
+#### Прочтите перед обновлением
 
-#### New
+- Выпуски r702–r706 могут износить слабый блок flash-памяти. Если во flash не удавалось сохранить копию EEPROM модуля, эти выпуски повторяли попытку каждые 30 секунд бесконечно, каждый раз стирая один и тот же блок. Затронуты только модули, на которых эта запись не удаётся; на Zyxel PMG3000-D20B это может стоить даже самих настроек. В README.txt написано, как проверить, к чему это может привести и что делать.
+- Всё ещё на r703 или старше? Обновитесь сейчас. В веб-сервере этих выпусков есть критическая уязвимость (сообщение OpenWrt GHSA-788h-w5m4-j5xv): любой, кто может открыть веб-страницу модуля, может захватить модуль без пароля. В r704 и новее это исправлено.
+- С r685 до r708: ваши настройки сохраняются.
+- С r684 и старше: прежние настройки идентификации больше не читаются; задайте идентификацию заново в собственном профиле. Не делитесь профилем или отчётом PON Logger, созданным в r682 и старше, не просмотрев их.
+- Если вы переходите с r703 или старше: переменная U-Boot sgmii\_mode больше не читается; скорость линии выбирается в GPON > Подключение > Настройки на крайний случай. Zyxel PMG3000-D20B: используйте только pmg3000.sh из r704 или новее.
+- Вы выбрали одну из моделей ONT, перечисленных ниже в разделе «Модели ONT»? То, что оборудование оператора читает из модуля, изменилось, поэтому линия может вести себя иначе.
 
-- Releases are signed from this one on. Before an upgrade the module says whose the firmware file is: signed by the project, not signed (your own build, or a file with a language built in), or changed after it was signed. Nothing is refused for it. ponfigurator checks the whole release the same way.
-- ponfigurator builds languages of the web pages into the firmware, one or several, while it installs or as a file of its own. They are there from the first start and stay after a reset to defaults, and an upgrade with ponfigurator takes them along. The separate add-languages program is gone.
-- ponfigurator itself speaks seven more languages, has a Browse button for folders, and gives every backup a folder of its own, by module and date.
-- GPON > ONU Configuration > Module EEPROM: "Module Data for the Router" can be switched off, for routers whose internal I2C bus locks up with the module fitted (reported with UniFi). The router then reads nothing from the module and may need its port speed set by hand. Whether this cures the lock-up is not known yet: tell us.
-- PON Logger: a report without personal data can now be followed. Each hidden value has a name that stays the same through the whole report, such as \<private-ip-2>, and the report says whether the serial or LOID in use is the one you set. The values themselves cannot be recovered.
-- New ONT models: Zyxel PMG3000-D20B (V1.00 and V2.50), AVM FRITZ!Box 5530 Fiber, VNPT iGate GW020H and GW040H. Choose them by name; no line has used them yet. TP-Link XZ000-G7 is now known by its identity.
+#### Новое
 
-#### ONT models
+- Начиная с этого выпуска выпуски подписываются. Перед обновлением модуль сообщает, чей это файл прошивки: подписан проектом, не подписан (ваша собственная сборка или файл со встроенным языком) или изменён после подписания. Из-за этого ничего не запрещается. ponfigurator проверяет весь выпуск так же.
+- ponfigurator встраивает языки веб-страниц в прошивку — один или несколько — при установке или отдельным файлом. Они есть с первого запуска и остаются после сброса к заводским настройкам, а обновление через ponfigurator переносит их с собой. Отдельной программы добавления языков больше нет.
+- Сам ponfigurator теперь говорит ещё на семи языках, получил кнопку «Обзор» для папок и создаёт для каждой резервной копии отдельную папку — по модулю и дате.
+- GPON > Настройка ONU > EEPROM модуля: «Данные модуля для маршрутизатора» можно отключить — для маршрутизаторов, у которых внутренняя шина I2C зависает при установленном модуле (сообщалось для UniFi). Тогда маршрутизатор ничего не читает из модуля, и скорость порта может понадобиться задать вручную. Помогает ли это от зависания — пока неизвестно: сообщите нам.
+- PON Logger: отчёт без личных данных теперь можно читать. У каждого скрытого значения есть имя, остающееся одним и тем же во всём отчёте, например \<private-ip-2>, и отчёт говорит, совпадают ли используемые серийный номер или LOID с теми, что задали вы. Сами значения восстановить нельзя.
+- Новые модели ONT: Zyxel PMG3000-D20B (V1.00 и V2.50), AVM FRITZ!Box 5530 Fiber, VNPT iGate GW020H и GW040H. Выбирайте их по названию; пока ни одна линия их не использовала. TP-Link XZ000-G7 теперь известен по своей идентификации.
 
+#### Модели ONT
 
-Sixteen models are now made from the original's own firmware. What the operator's equipment reads differently:
+Шестнадцать моделей теперь создаются из собственной прошивки оригинала. Что оборудование оператора читает иначе:
 
-- Every model now says what it knows of its names. For 17 entries and 7 models the module used to send its own equipment id. Most have the original's now. Where it is not known the field goes out empty and the page says so: type the value of the operator's ONT.
-- The two entries "Huawei F600WV5.0" were ONTs made for VNPT. An earlier choice is kept and now presents the complete VNPT iGate GW020H or GW040H.
-- Zyxel PMG3000-D20B, CWTC GN630V and SK-G7220: the vendor id is the first four letters of the serial number in use, as the originals make it.
-- Leox LXT-010S-H, AFM0003TIM, TP-Link XZ005-G6, D-Link DPN-FX3060V and Electra G22: downloads in a VLAN pass with any priority, as in the originals.
-- Models with several IP hosts (ZTE among them): only the first one shows the module's address, the others answer as the original's.
-- Nokia G-010G-R: 10 traffic schedulers instead of 8, the original's response time, and its Ethernet card type towards equipment that is not Nokia's.
-- Nokia G-010G-D: the original's complete list and answers, among them the queue settings, the requests it refuses, and a LAN port shown as locked until the operator unlocks it (the router's port stays up).
-- MEO GR141DG: the Ethernet port's state, the access rights, the default values and the response time.
-- MEO FGW5 (GR241AG): the full equipment id; the change counter moves when the original's does.
-- MEO FGW6 (GR141IG): the port state, the response time and the optical levels.
-- Altice Labs ONT7-SFU GS0100GH and GS0110GH: no 802.1X and voice settings any more, which this ONT does not have.
-- Sercomm FGS202: 8 upstream containers instead of 31, and the port's 802.1X entry.
-- ZTE F601 and F6600P: every start value, the port capability and the TR-069 state; the F6600P's telephone and wireless entries too.
-- D-Link DPN-FX3060V: all four Ethernet ports, the queues, the schedulers and the port card's version text.
-- Huawei HG8010H, HG8240H and EG8145V5: the equipment id, the product code, the OMCI version and more fixed values, where zeros or the module's own were read before. The EG8145V5 is one entry in the list instead of two; an earlier choice is kept.
-- Huawei HG8240H5: its own four LAN ports, two telephone ports and list of entries, instead of the module's single port.
-- Huawei MA5671A (its own firmware): one entry the original does not know is now refused.
-- Every model with several LAN ports: a VLAN rule on any of them is accepted, and when the operator locks a port that carries no service, the router's port stays up.
+- Каждая модель теперь сообщает всё, что знает о своих названиях. Для 17 записей и 7 моделей модуль раньше отправлял собственный идентификатор оборудования. У большинства теперь идентификатор оригинала. Там, где он неизвестен, поле уходит пустым, и страница сообщает об этом: введите значение с ONT оператора.
+- Две записи «Huawei F600WV5.0» были ONT, сделанными для VNPT. Прежний выбор сохраняется и теперь представляет полный VNPT iGate GW020H или GW040H.
+- Zyxel PMG3000-D20B, CWTC GN630V и SK-G7220: идентификатор производителя — первые четыре буквы используемого серийного номера, как это делают оригиналы.
+- Leox LXT-010S-H, AFM0003TIM, TP-Link XZ005-G6, D-Link DPN-FX3060V и Electra G22: трафик загрузки в VLAN проходит с любым приоритетом, как в оригиналах.
+- Модели с несколькими IP-хостами (среди них ZTE): адрес модуля показывает только первый, остальные отвечают, как у оригинала.
+- Nokia G-010G-R: 10 планировщиков трафика вместо 8, время отклика как у оригинала и тип его карты Ethernet по отношению к оборудованию не Nokia.
+- Nokia G-010G-D: полный список и ответы оригинала, в том числе настройки очередей, запросы, которые он отклоняет, и LAN-порт, показываемый заблокированным, пока оператор его не разблокирует (порт маршрутизатора остаётся включённым).
+- MEO GR141DG: состояние порта Ethernet, права доступа, значения по умолчанию и время отклика.
+- MEO FGW5 (GR241AG): полный идентификатор оборудования; счётчик изменений сдвигается тогда же, когда у оригинала.
+- MEO FGW6 (GR141IG): состояние порта, время отклика и оптические уровни.
+- Altice Labs ONT7-SFU GS0100GH и GS0110GH: больше нет настроек 802.1X и голоса, которых у этого ONT нет.
+- Sercomm FGS202: 8 контейнеров восходящего потока вместо 31 и запись 802.1X для порта.
+- ZTE F601 и F6600P: все стартовые значения, возможности порта и состояние TR-069; у F6600P также записи телефона и беспроводной сети.
+- D-Link DPN-FX3060V: все четыре порта Ethernet, очереди, планировщики и текст версии карты порта.
+- Huawei HG8010H, HG8240H и EG8145V5: идентификатор оборудования, код продукта, версия OMCI и другие фиксированные значения там, где раньше читались нули или собственные значения модуля. EG8145V5 теперь одна запись в списке вместо двух; прежний выбор сохраняется.
+- Huawei HG8240H5: собственные четыре LAN-порта, два телефонных порта и список записей вместо единственного порта модуля.
+- Huawei MA5671A (собственная прошивка): одна запись, которой оригинал не знает, теперь отклоняется.
+- Каждая модель с несколькими LAN-портами: правило VLAN принимается на любом из них, а когда оператор блокирует порт, не несущий услуг, порт маршрутизатора остаётся включённым.
 
-#### Fixed
+#### Исправлено
 
-- A router port at 1 Gbit/s: uploads no longer lose packets in the module (since r704 this worked at 2.5 Gbit/s only), and the queue for downloads is twice as long. Measured on one 1000/400 line: uploads 350 to 370 Mbit/s instead of 180 to 280, downloads about a quarter faster.
-- Modules with an EEPROM chip of their own (Nokia G-010S-A) in a cage that does not pull the signal lines up, such as some media converters: the pages showed values the chip does not hold (LANTIQ, January 2014). The module now finds the chip there too, and its values can be stored. While it is not known who answers the router, the pages say so.
-- ponfigurator said "The connection to the module was lost" after upgrades that had gone well. It now waits for the restart and says which release runs.
-- Internet, TV or management that the operator set up for another port of the original ONT now reaches the router, with the operator's VLAN. Until now the module dropped it.
-- On lines where the operator leaves the download traffic as it is, your own VLAN choice for a service (another VLAN, untagged, or not delivered) now works.
-- The router's reads of the module's data (name, speed, temperature) are answered much more reliably, above all while the module is busy or has just started. At the start the module gives way at once when the router is already reading.
-- After a reset by the operator's equipment, the module again reports whether the router's port is up, and at which speed.
-- After a change of the operator's equipment the module registers again at once.
-- A damaged file in the list of ONT models no longer stops the GPON service: only that model is lost, and the list says so.
-- The Connection page lists each upload limit with its VLAN, and warns only when the highest one is low.
-- A setting the module refuses is named in the log when you apply it, not only at the next start.
-- The module remembers when its flash did not take the boot settings at the first try, and the connection assistant says so.
-- GPON > Flash: checking a firmware slot takes about ten seconds. In r708 it ran for two minutes and then said that the check was not complete.
-- OMCI log: the values of long answers (extended messages) were shown wrong.
-- Pages in Arabic, Russian or Chinese could show either of two translations of the same text. Each text now has one.
-- About 140 texts of OpenWrt's own pages that were still English in one or more languages are translated.
-- ponfigurator no longer waits up to 40 seconds behind an unused browser connection.
-- Building from source works on Debian and Ubuntu again (r708 did not).
+- Порт маршрутизатора на 1 Гбит/с: исходящая передача больше не теряет пакеты в модуле (начиная с r704 это работало только на 2,5 Гбит/с), а очередь для загрузки вдвое длиннее. Измерено на одной линии 1000/400: исходящая передача 350–370 Мбит/с вместо 180–280, загрузка примерно на четверть быстрее.
+- Модули с собственной микросхемой EEPROM (Nokia G-010S-A) в клетке, не подтягивающей сигнальные линии, например в некоторых медиаконвертерах: страницы показывали значения, которых в микросхеме нет (LANTIQ, январь 2014). Теперь модуль находит микросхему и там, и её значения можно сохранять. Пока неизвестно, кто отвечает маршрутизатору, страницы сообщают об этом.
+- ponfigurator писал «Соединение с модулем потеряно» после обновлений, прошедших успешно. Теперь он ждёт перезапуска и сообщает, какой выпуск работает.
+- Интернет, ТВ или управление, которые оператор настроил для другого порта оригинального ONT, теперь доходят до маршрутизатора вместе с VLAN оператора. До этого модуль их отбрасывал.
+- На линиях, где оператор оставляет трафик загрузки как есть, ваш собственный выбор VLAN для услуги (другой VLAN, без тега или не доставлять) теперь работает.
+- Чтения маршрутизатором данных модуля (название, скорость, температура) теперь обслуживаются гораздо надёжнее, прежде всего когда модуль занят или только что запустился. При запуске модуль сразу уступает, если маршрутизатор уже читает.
+- После сброса оборудованием оператора модуль снова сообщает, включён ли порт маршрутизатора и на какой скорости.
+- После смены оборудования оператора модуль сразу регистрируется заново.
+- Повреждённый файл в списке моделей ONT больше не останавливает службу GPON: теряется только эта модель, а список сообщает об этом.
+- Страница «Подключение» перечисляет каждый предел исходящей скорости вместе с его VLAN и предупреждает, только когда самый высокий из них мал.
+- Настройка, которую модуль отклоняет, называется в журнале при применении, а не только при следующем запуске.
+- Модуль запоминает, если flash не приняла настройки загрузчика с первой попытки, и помощник подключения сообщает об этом.
+- GPON > Флеш-память: проверка слота прошивки занимает около десяти секунд. В r708 она шла две минуты, а затем сообщала, что проверка не завершена.
+- Журнал OMCI: значения длинных ответов (расширенные сообщения) показывались неверно.
+- Страницы на арабском, русском или китайском могли показывать один из двух переводов одного и того же текста. Теперь у каждого текста один перевод.
+- Переведено около 140 текстов собственных страниц OpenWrt, остававшихся на английском в одном или нескольких языках.
+- ponfigurator больше не ждёт до 40 секунд из-за неиспользуемого соединения браузера.
+- Сборка из исходного кода снова работает на Debian и Ubuntu (r708 не собирался).
 
-#### Changed
+#### Изменено
 
-- When the operator's equipment sends its restart command, the module first signs in again, which costs a few seconds of internet. It restarts only when the command comes again within five minutes or the line does not come back within three. The connection assistant says when the command comes again and again.
-- The web pages ask the module for much less. What is the same on every module is fetched once per version and kept by the browser, and an open Connection page fetches only what has changed.
-- The web interface's base (LuCI) is at OpenWrt's version of 24 December 2026.
-- A profile you downloaded from an older version is still accepted. If its model has been replaced by a newer one, your own values are kept and used on the new one.
-- TP-Link XZ000-G3: the original's OMCI version (160 instead of 128).
-
-
-</details>
+- Когда оборудование оператора присылает команду перезапуска, модуль сначала заново входит в сеть, что стоит нескольких секунд интернета. Он перезапускается, только если команда приходит снова в течение пяти минут или линия не восстанавливается за три. Помощник подключения сообщает, когда команда приходит раз за разом.
+- Веб-страницы запрашивают у модуля гораздо меньше. То, что одинаково на каждом модуле, загружается один раз на версию и хранится браузером, а открытая страница «Подключение» загружает только то, что изменилось.
+- Основа веб-интерфейса (LuCI) — версия OpenWrt от 24 декабря 2026 года.
+- Профиль, скачанный из более старой версии, по-прежнему принимается. Если его модель заменена более новой, ваши собственные значения сохраняются и применяются к новой.
+- TP-Link XZ000-G3: версия OMCI оригинала (160 вместо 128).
 
 ---
 
@@ -292,48 +282,46 @@ Sixteen models are now made from the original's own firmware. What the operator'
 - **Отличия от исходного проекта:** адрес управления по умолчанию `192.168.1.10` вместо `192.168.1.1` (внимание: конфликт IP-адресов, см. README).
 - **Предыдущая запись в журнале:** нет (это первая запись).
 
-<details>
-<summary>Заметки выпуска Peter-Pon r708 (оригинал на английском)</summary>
+### Что изменилось в Peter-Pon r708
 
-#### New since r707
+*Заметки выпуска исходного проекта в переводе на русский. Перевод выполнен языковой моделью, возможны неточности; [оригинал на английском](https://github.com/metal-stress/peter-pon-openwrt-falcon/releases/tag/r708).*
 
-#### Read this before upgrading
+#### Что нового с r707
 
-- r702 to r706 can wear out a weak flash block. When the flash could not store the copy of the module's EEPROM, these releases tried again every 30 seconds, without end, each time erasing the same block. Only modules on which that write fails are affected; on a Zyxel PMG3000-D20B it can cost the settings themselves. README.txt says how to check, what it can lead to and what to do.
-- Still on r703 or earlier? Please upgrade now. The web server in those releases has a critical security fault (OpenWrt advisory GHSA-788h-w5m4-j5xv): anyone who can open the module's web page can take the module over, without a password. r704 and later have the fix.
-- From r685 to r707: your settings are kept.
-- From r684 or earlier: older identity settings are no longer read; set the identity again in a custom profile. Do not share a profile or a PON Logger report made by r682 or earlier without looking at it.
-- Coming from r703 or earlier: the U-Boot variable sgmii\_mode is no longer read; choose the link speed in GPON > Connection > Last-resort settings. Zyxel PMG3000-D20B: use only the pmg3000.sh of r704 or later.
+#### Прочтите перед обновлением
 
-#### New
+- Выпуски r702–r706 могут износить слабый блок flash-памяти. Если во flash не удавалось сохранить копию EEPROM модуля, эти выпуски повторяли попытку каждые 30 секунд бесконечно, каждый раз стирая один и тот же блок. Затронуты только модули, на которых эта запись не удаётся; на Zyxel PMG3000-D20B это может стоить даже самих настроек. В README.txt написано, как проверить, к чему это может привести и что делать.
+- Всё ещё на r703 или старше? Обновитесь сейчас. В веб-сервере этих выпусков есть критическая уязвимость (сообщение OpenWrt GHSA-788h-w5m4-j5xv): любой, кто может открыть веб-страницу модуля, может захватить модуль без пароля. В r704 и новее это исправлено.
+- С r685 до r707: ваши настройки сохраняются.
+- С r684 и старше: прежние настройки идентификации больше не читаются; задайте идентификацию заново в собственном профиле. Не делитесь профилем или отчётом PON Logger, созданным в r682 и старше, не просмотрев их.
+- Если вы переходите с r703 или старше: переменная U-Boot sgmii\_mode больше не читается; скорость линии выбирается в GPON > Подключение > Настройки на крайний случай. Zyxel PMG3000-D20B: используйте только pmg3000.sh из r704 или новее.
 
-- An upgrade can go into the other firmware slot while the module keeps working. After the upload, System > Backup / Flash Firmware asks where the image goes: into the other slot, or over the running version as before. The other slot is written and checked in about 35 seconds with the line up; you restart into it when you want, with the settings as they are at that moment. The network is gone for one restart, about 20 seconds, and the firmware you had stays in its slot. Not on the Zyxel PMG3000-D20B, which has one slot.
-- GPON > Flash starts the other firmware with your current settings, or with the ones stored with it.
-- On a module that runs this release, install.sh --free-slot and ponfigurator use the same way: your settings go along, the module keeps working while the slot is written, and it restarts once.
-- The module's web pages also answer over HTTPS (https:// and the module's address). The plain address works as before. The module makes its own certificate, so the browser warns once. A backup of the settings does not contain the certificate's key.
-- ponfigurator sets the language of the module's web pages, and puts it back when an upgrade removes it.
+#### Новое
 
-#### Faster
+- Обновление может записываться в другой слот прошивки, пока модуль продолжает работать. После загрузки файла страница «Система > Восстановление / Обновление» спрашивает, куда записать образ: в другой слот или поверх работающей версии, как раньше. Другой слот записывается и проверяется примерно за 35 секунд при работающей линии; перезапускаться в него вы можете, когда захотите, с настройками в том состоянии, какое они имеют в этот момент. Сети не будет на один перезапуск, около 20 секунд, а прежняя прошивка остаётся в своём слоте. Не для Zyxel PMG3000-D20B: у него один слот.
+- «GPON > Флеш-память» запускает другую прошивку с вашими текущими настройками или с теми, что хранятся вместе с ней.
+- На модуле с этим выпуском `install.sh --free-slot` и ponfigurator работают так же: настройки переносятся, модуль продолжает работать, пока записывается слот, и перезапускается один раз.
+- Веб-страницы модуля теперь отвечают и по HTTPS (https:// и адрес модуля). Обычный адрес работает как раньше. Модуль создаёт собственный сертификат, поэтому браузер один раз предупредит. Копия настроек не содержит ключа сертификата.
+- ponfigurator задаёт язык веб-страниц модуля и возвращает его, если обновление его удалило.
 
-- Start, measured on one module from power-up: the PON line is enabled after 11 seconds instead of 15, the network answers after 14 seconds instead of 18.5, the web pages after 15 seconds instead of 23.5. The first page after a start opens in 0.2 seconds instead of 1.4.
-- The module finds the fibre's signal about a second sooner. On some lines this saves a whole round of the operator's equipment, 5 to 10 seconds. How soon the internet is there also depends on that equipment and on the router.
-- Restart: the module answers again after 17 seconds instead of 23. The internet runs until the last moment: the operator's equipment is told right before the reset.
-- Upgrade over the running version: only the parts that differ are written, and the internet keeps running meanwhile. The line is gone only for the restart, about 20 seconds less than before. The running version does the upgrade, so this counts from the next one on, not for the upgrade to r708.
-- Saving a setting takes the module much less work, and opening a page it has not loaded yet no longer holds up its drivers for up to half a second.
+#### Быстрее
 
-#### Fixed
+- Запуск, измерено на одном модуле от включения питания: линия PON включается через 11 секунд вместо 15, сеть отвечает через 14 секунд вместо 18,5, веб-страницы — через 15 секунд вместо 23,5. Первая страница после запуска открывается за 0,2 секунды вместо 1,4.
+- Модуль находит сигнал в волокне примерно на секунду раньше. На некоторых линиях это экономит целый цикл оборудования оператора — от 5 до 10 секунд. Как скоро появится интернет, зависит также от этого оборудования и от маршрутизатора.
+- Перезапуск: модуль снова отвечает через 17 секунд вместо 23. Интернет работает до последнего момента: оборудованию оператора сообщают прямо перед сбросом.
+- Обновление поверх работающей версии: записываются только отличающиеся части, а интернет всё это время работает. Линии нет только на время перезапуска, примерно на 20 секунд меньше, чем раньше. Обновление выполняет работающая версия, поэтому выигрыш будет начиная со следующего обновления, а не при обновлении до r708.
+- Сохранение настройки требует от модуля гораздо меньше работы, а открытие страницы, которая ещё не была загружена, больше не задерживает его драйверы на срок до полусекунды.
 
-- On some lines the module restarted every 10 minutes or so (since r697): the operator's equipment sent its own firmware, activated it, found the old version still reported and restarted the module again. When the version in that firmware cannot be read, the module now accepts the same file only once. If you know the version, enter it in GPON > Connection > Last-resort settings.
-- After a start the module could report an alarm to the operator's equipment that was not true ("transmit power too high"), because a limit was set before the laser had been measured. The laser itself was always right.
-- On modules that keep only one copy of the boot settings (Zyxel PMG3000-D20B), restarting or upgrading at the moment a setting was being saved could leave the module unable to start. It now finishes the save first.
-- A firmware slot whose writing was interrupted could be started from GPON > Flash. It is now refused, with the reason.
-- install.sh could write the other slot while a copy started from the web interface was writing it too. It now stops before writing anything and says why.
-- Web interface: the About and Connection pages stand in the middle of a wide screen again.
-- ponfigurator and g010sa.sh refused the backup of a Nokia G-010S-A whose community firmware chooses the image at each start ("a state this tool does not know"). It is now backed up, converted and restored like the others.
+#### Исправлено
 
-#### Changed
+- На некоторых линиях модуль перезапускался примерно каждые 10 минут (начиная с r697): оборудование оператора присылало собственную прошивку, активировало её, видело, что всё ещё сообщается старая версия, и снова перезапускало модуль. Если версию в такой прошивке прочитать нельзя, модуль теперь принимает тот же файл только один раз. Если вы знаете версию, введите её в GPON > Подключение > Настройки на крайний случай.
+- После запуска модуль мог сообщить оборудованию оператора ложную аварию («слишком высокая мощность передачи»), потому что порог устанавливался до того, как лазер был измерен. Сам лазер всегда работал правильно.
+- На модулях, хранящих только одну копию настроек загрузчика (Zyxel PMG3000-D20B), перезапуск или обновление в момент сохранения настройки могли оставить модуль неспособным запуститься. Теперь он сначала завершает сохранение.
+- Слот прошивки, запись которого была прервана, можно было запустить из «GPON > Флеш-память». Теперь это запрещено, с указанием причины.
+- `install.sh` мог записывать в другой слот в то время, когда его же записывала копия, запущенная из веб-интерфейса. Теперь он останавливается до записи чего-либо и объясняет причину.
+- Веб-интерфейс: страницы «О прошивке» и «Подключение» снова стоят посередине широкого экрана.
+- ponfigurator и g010sa.sh отказывались принимать копию Nokia G-010S-A, чья прошивка сообщества выбирает образ при каждом запуске («состояние, которое этот инструмент не знает»). Теперь её копируют, преобразуют и восстанавливают, как остальные.
 
-- On the command line, omng flash\_map start replaces config\_onu switch.
+#### Изменено
 
-
-</details>
+- В командной строке `omng flash\_map start` заменяет `config\_onu switch`.
