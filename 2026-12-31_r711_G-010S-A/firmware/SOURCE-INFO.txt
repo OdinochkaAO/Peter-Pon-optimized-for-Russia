@@ -1,20 +1,26 @@
-MA5671A firmware release - source provenance
+Nokia G-010S-A firmware release - source provenance
 
 Target module
-  Huawei MA5671A-G1 / Lantiq FALC ON, 16 MB flash, two firmware slots
-  Management address: 192.168.1.10
+  Nokia G-010S-A / Lantiq FALC ON (same chip as the MA5671A)
+  Status in Peter-Pon: experimental
+  Management address: 192.168.1.1
+
+The image is the same file for every supported module
+  Peter-Pon ships ONE image (lantiq/falcon) for the MA5671A, FS GPON-ONU-34-20BI,
+  Nokia G-010S-P and Nokia G-010S-A. There is no per-module compile; only the first
+  installation differs (the G-010S-A converts its flash layout first, see G010SA.txt).
 
 Firmware source
   Project: https://github.com/metal-stress/peter-pon-openwrt-falcon
-  Tag: r708
-  Tag commit: 74c41c3cc70537d6baf9aa92a5082eda3645bc19
+  Tag: r711
+  Tag commit: 9e3bd8a58b094a3c6fb1cc837f1f9c2a70589162
   OpenWrt pin: 228299a66a631406f2a844c4ea9b0b11aa0e9eb1
 
 Build method
   Ubuntu 22.04 in Docker (ubuntu:22.04); volume ppbuild re-used, so only changed packages rebuild.
   Vendor files: read from the saved vendor dump sfp-linux_slot0.bin (read-only), not from a live stick.
   Vendor dump MD5: e037da0721eafa108b0956788930cae3
-  Local change: default management address 192.168.1.10 (see customize.sh).
+  Languages embedded in the image: ru
   Identity in image: none (no GPON serial, PLOAM password, LOID, MAC or password hash)
 
 Safety boundary

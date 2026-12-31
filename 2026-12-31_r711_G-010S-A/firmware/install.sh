@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
-# install.sh (v5.12) — THE one installer of Peter-Pon (OpenWrt) for a Lantiq Falcon GPON SFP stick (Huawei MA5671A,
+# install.sh (v5.16) — THE one installer of Peter-Pon (OpenWrt) for a Lantiq Falcon GPON SFP stick (Huawei MA5671A,
 # Nokia/Alcatel-Lucent G-010S-P and relatives): run ON the stick, as root, from whatever it runs now:
 #
 #     sh /tmp/install.sh
@@ -49,18 +49,20 @@
 #  a time, each read back.
 #  The FREE-SLOT install (any firmware that is not one of our releases booted from flash, or --free-slot on one older than r708):
 #    1. It writes ONLY the FREE slot (the one the running system did NOT boot), never the running slot.
-#    2. The env is written only after the free slot is written and read back equal to the image. Every prefix of the env
+#    2. The env is written only after the free slot is written and read back equal to the image (but for a converted Nokia
+#       G-010S-A's image choice, put right first: choice_fix). Every prefix of the env
 #       writes leaves a normal boot on the running slot, on the verified new one with everything it needs, or on what the env
 #       started before the run; the free slot is never written while the env starts it. This is checked on the stick's own
 #       env before anything is written (walk_plan), and refused (rc 2, nothing written) when it does not hold.
 #  The IN-PLACE upgrade (one of our releases, booted from flash, any slot layout): the RUNNING slot is handed to OpenWrt's
-#    sysupgrade, which writes it and keeps the settings; the other slot is not written. Before that hand-over the script's one
-#    possible write, on two slots and only after `sysupgrade -T` accepted the image, is max_kernel_size, raised (fw_setenv,
-#    read back) when the new kernel needs more than the env allows — a larger value still starts the firmware that runs now.
+#    sysupgrade, which writes it and keeps the settings; the other slot is not written. Before that hand-over the script's
+#    possible writes, only after `sysupgrade -T` accepted the image, are a converted Nokia G-010S-A's image choice (choice_fix)
+#    and, on two slots, max_kernel_size, raised (fw_setenv, read back) when the new kernel needs more than the env allows — a
+#    larger value still starts the firmware that runs now.
 #  --free-slot on one of our releases, r708 or newer: the running firmware (omng flash_map upgrade, then start) writes the other
-#    slot and the boot settings; the script itself writes nothing.
+#    slot and the boot settings; the script itself writes nothing but a converted Nokia G-010S-A's image choice (choice_fix).
 #  The COPY of the running firmware (--free-slot with the image the stick runs, on one of our releases older than r708): the flash
-#    engine (omng flash_map copy) writes the other slot; the script itself writes nothing.
+#    engine (omng flash_map copy) writes the other slot; the script itself writes nothing but that image choice.
 #
 # USAGE
 #   sh install.sh [IMAGE]             install (free slot) or, on one of our Peter-Pon releases, upgrade in place keeping the
@@ -101,7 +103,7 @@
 #                                                   settings_kept
 #   progress while the running firmware writes      id (write_slot), percent (0..100). --free-slot, r708 or newer only
 #            the other slot
-#   step     at the start and the end of a stage   id (compare · image_test · max_kernel_size · handover · copy · backup ·
+#   step     at the start and the end of a stage   id (compare · image_test · boot_choice · max_kernel_size · handover · copy · backup ·
 #                                                   watchdog · write_slot · write_env · check_env · restart), state (start ·
 #                                                   done · failed). copy and restart have no done: what they start ends the
 #                                                   run; a stage found done already has no start
@@ -127,7 +129,7 @@ PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec/omci-ng:/opt/lantiq/bin:$PATH
 export PATH
 
 ME=install
-VERSION=5.12
+VERSION=5.15
 LOCK=/tmp/ma5671a_flash.lock
 MARK=/tmp/ma5671a_mtd.done
 MLOG=/tmp/ma5671a_mtd.log
@@ -525,7 +527,15 @@ FW_PRINTENV=$(command -v fw_printenv); FW_SETENV=$(command -v fw_setenv)
 # firmware; on a firmware that keeps it elsewhere the line names the path this run used.
 case "$FW_SETENV" in /usr/sbin/fw_setenv|/usr/bin/fw_setenv|/sbin/fw_setenv|/bin/fw_setenv) FWS=fw_setenv; EITHER="each works on either firmware" ;;
 	*) FWS=$FW_SETENV; EITHER="on our firmware the command is plain fw_setenv" ;; esac
-getenv() { "$FW_PRINTENV" "$1" 2>/dev/null | sed -n "s/^$1=//p"; }
+# stored NAME: the boot setting as the flash holds it · getenv NAME: the same, but while a converted Nokia's image choice waits to
+# be put right (CHOICE, choice_plan below) as it reads once that is done: every check and plan is made for the module as it is then
+stored() { "$FW_PRINTENV" "$1" 2>/dev/null | sed -n "s/^$1=//p"; }
+CHOICE=""             # lines "name value"
+getenv() {
+	case "
+$CHOICE" in *"
+$1 "*) printf '%s\n' "$CHOICE" | sed -n "s/^$1 //p" ;; *) stored "$1" ;; esac
+}
 HEADC=0; if [ "$(printf 'abc' | head -c 2 2>/dev/null || true)" = "ab" ]; then HEADC=1; fi
 # readlen <file> <len>: the first <len> bytes to stdout — `head -c` when it works, else two dd's (whole 4 KiB blocks, then the tail)
 readlen() {
@@ -572,6 +582,9 @@ mks_read() {
 PP_BOARD=""
 # pp_env NAME: a boot setting as this run read it (the variable it decided from when there is one, else the env)
 pp_env() {
+	case "
+$CHOICE" in *"
+$1 "*) stored "$1"; return 0 ;; esac
 	case "$1" in
 		bootcmd) printf '%s' "${BOOTCMD-$(getenv bootcmd)}" ;; flash_flash) printf '%s' "${FLASH_FLASH-$(getenv flash_flash)}" ;;
 		select_image) printf '%s' "${SELECT-$(getenv select_image)}" ;; boot_image) printf '%s' "${BOOT_IMAGE-$(getenv boot_image)}" ;;
@@ -616,7 +629,8 @@ pp_settings() {
 	done <<EOF
 $PLAN
 EOF
-	printf '[%s]' "$_ps"
+	_ps="$(pp_choice_set)$_ps"
+	printf '[%s]' "${_ps%,}"
 }
 pp_list1() { if [ -z "$1" ]; then printf '[]'; else printf '[%s]' "$(pp_s "$1")"; fi; }
 
@@ -629,8 +643,71 @@ pp_list1() { if [ -z "$1" ]; then printf '[]'; else printf '[%s]' "$(pp_s "$1")"
 # next_active slot choice (gone when an MA5671A-line community sysupgrade rewrote select_image — the other two marks stay),
 # Nokia's partitions in the map. A CONVERTED one (g010sa.sh convert: the G-010S-P / MA5671A two-slot map, the MA5671A
 # select_image with `setenv boot_fail 0` before its exit — so the counter never reaches 8 — and kernel1_offs 0x800000) is
-# installed as a G-010S-P; a converted env whose select_image lost the counter's reset is refused (its boot loader would switch
-# slots by itself after eight starts).
+# installed as a G-010S-P.
+# A CONVERTED ONE WITH ANOTHER IMAGE CHOICE is put right first, as a step of the plan (choice_fix; its one home). The community
+# firmware for this board rewrites select_image at every upgrade made from it, whatever firmware that upgrade installs. Its choice
+# resets the boot counter too, but starts next_active, not committed_image, and does not read the valid flags: a slot selected by
+# committed_image alone (what this script and the printed ways back write) starts one restart late. An MA5671A choice without the
+# counter's reset lets the boot loader switch slots by itself after eight starts.
+SELECT_CONVERTED='setenv activate_image -1;if itest *${magic_addr} == ${magic_val} ; then if itest *${act_img_addr} == 0 ; then setenv activate_image 0;fi;if itest *${act_img_addr} == 1 ; then setenv activate_image 1;fi;mw ${magic_addr} 0x0;mw ${act_img_addr} 0x0;fi;if test $activate_image = -1 ; then setenv c_img $committed_image;else setenv c_img $activate_image;setenv activate_image -1;fi;if test $c_img = 0 && test $image0_is_valid = 0 ; then setenv c_img 1;fi;if test $c_img = 1 && test $image1_is_valid = 0 ; then setenv c_img 0;fi;if test $image0_is_valid = 0 && test $image1_is_valid = 0 ; then setenv c_img _err;fi;setenv boot_fail 0;exit 0'
+# choice_plan SELECT_IMAGE: CHOICE = the writes that make it the conversion's, in order — the valid flag of the slot that runs first
+# (the community's choice does not read it, the conversion's does), then select_image: a power cut between the two changes nothing.
+# committed_image stays: it is where the community's choice comes to rest too. Fails on a choice this script does not know
+choice_plan() {
+	_cp=""
+	case "$1" in
+		*'setenv c_img $committed_image;'*'$next_active'*)
+			case "$(getenv committed_image)" in 0|1) ;; *) return 1 ;; esac
+			for _s in 0 1; do      # (the slot that runs has the name "linux")
+				if [ -z "$(mtd_line "image$_s")" ] && [ "$(getenv "image${_s}_is_valid")" != 1 ]; then _cp="${_cp}image${_s}_is_valid 1
+"; fi
+			done
+			CHOICE_WAS="the community firmware's choice" ;;
+		*'setenv c_img $commit;'*'$next_active'*)
+			# Nokia's own reads neither committed_image nor a valid flag: both get the slot that runs first, so the change of
+			# select_image alone starts nothing else
+			for _s in 0 1; do
+				[ -z "$(mtd_line "image$_s")" ] || continue
+				if [ "$(getenv committed_image)" != "$_s" ]; then _cp="${_cp}committed_image $_s
+"; fi
+				if [ "$(getenv "image${_s}_is_valid")" != 1 ]; then _cp="${_cp}image${_s}_is_valid 1
+"; fi
+			done
+			CHOICE_WAS="Nokia's own choice" ;;
+		*'setenv c_img $committed_image'*'image1_is_valid = 0'*) CHOICE_WAS="the two-image choice without the boot counter's reset" ;;
+		*) return 1 ;;
+	esac
+	CHOICE="${_cp}select_image $SELECT_CONVERTED"
+	return 0
+}
+# choice_fix: the writes, each read back; called after every check has passed and before anything else is written
+choice_fix() {
+	[ -n "$CHOICE" ] || return 0
+	ACC_STEP="changing the boot loader's image choice"
+	pp_step boot_choice start
+	_cl=$CHOICE; CHOICE=""
+	while read -r _n _v; do
+		_o=$(stored "$_n")
+		"$FW_SETENV" "$_n" "$_v" || true
+		[ "$(stored "$_n")" = "$_v" ] || die 1 "the boot setting $_n was not written. No firmware was written. Run this again."
+		if [ "$_n" = select_image ]; then _o=$CHOICE_WAS; _v="the two-image choice, counter reset"; fi
+		acc_changed "  boot setting $_n: ${_o:-<unset>} -> $_v (read back)"
+		say "  $_n = $_v (read back OK)"
+	done <<EOF
+$_cl
+EOF
+	WRITTEN_YET="Only the boot loader's image choice was changed."
+	pp_step boot_choice done
+}
+WRITTEN_YET="Nothing was written."
+# the same as records: its boot settings {key, now, to}, and its step, each with a comma after it when there are any
+pp_choice_set() {
+	[ -n "$CHOICE" ] || return 0
+	printf '%s\n' "$CHOICE" | while read -r _n _v; do printf '{"key":%s,"now":%s,"to":%s},' "$(pp_s "$_n")" "$(pp_sn "$(stored "$_n")")" "$(pp_s "$_v")"; done
+}
+pp_choice_st() {
+	if [ -n "$CHOICE" ]; then PP_SC=""; pp_st boot_choice "The boot loader's way of choosing the image changed to Peter-Pon's, read back." 0; printf ,; fi
+}
 cig_check() {
 	_seen=""; _cig=0; _map=0
 	case "$(getenv ver)" in *"U-Boot 2015.04-lantiq-gpon-1.3"*) _cig=1; _seen="$_seen, U-Boot 2015.04" ;; esac
@@ -640,14 +717,19 @@ cig_check() {
 	if [ -n "$(mtd_line configfs)" ] && [ -n "$(mtd_line ribackup)" ]; then _map=1; fi
 	if [ "$_map" = 1 ]; then _seen="$_seen, Nokia's configfs and ribackup partitions"; fi
 	[ -n "$_seen" ] || return 0
+	# the two-slot map runs, only the choice is still Nokia's: a converted one whose choice choice_plan puts right
+	if [ "$_cig" = 1 ] && [ "$_map" = 0 ]; then
+		case " $(cat /proc/cmdline) " in *"512k(uboot_env),7424k(linux),8192k(image1) "*|*"512k(uboot_env),7424k(image0),8192k(linux) "*) _seen=", U-Boot 2015.04" ;; esac
+	fi
 	_conv=0
 	case "$_sel" in *'setenv c_img $committed_image'*'image1_is_valid = 0'*'setenv boot_fail 0;exit 0') _conv=1 ;; esac
 	if [ "$_cig" = 1 ] && [ "$_seen" = ", U-Boot 2015.04" ]; then
 		# the one build the firmware's board table knows (omng_board_gen.h): another 1.3.x would start on the default row's pins
 		case "$(getenv ver)" in *"U-Boot 2015.04-lantiq-gpon-1.3.6.1 ("*) ;; *) die 2 "this Nokia G-010S-A's boot loader build ($(getenv ver)) is not the one Peter-Pon knows (1.3.6.1): the firmware would start it with the wrong pins. Nothing was written. Send this line with the report so it can be added." ;; esac
-		[ "$_conv" = 1 ] || die 2 "this Nokia G-010S-A is converted, but its boot loader would switch images by itself after eight starts (select_image lost its boot counter reset). Nothing was written. Run: sh g010sa.sh convert (it puts the reset back)" "sh g010sa.sh convert"
+		[ "$_conv" = 1 ] || choice_plan "$_sel" || die 2 "this Nokia G-010S-A is converted, but its boot loader chooses the image in a way this script does not know. Nothing was written. Send the maintainer: fw_printenv select_image committed_image" "fw_printenv select_image committed_image"
 		[ "$(getenv kernel1_offs)" = 0x800000 ] || die 2 "this Nokia G-010S-A's boot loader reads image 1 at $(getenv kernel1_offs), not 0x800000: the conversion is incomplete. Nothing was written. Run: sh g010sa.sh status" "sh g010sa.sh status"
 		say "a Nokia G-010S-A converted to the two-slot layout: installing as on a G-010S-P"
+		if [ -n "$CHOICE" ]; then say "  first: its boot loader's image choice ($CHOICE_WAS) becomes Peter-Pon's (boot setting select_image)"; fi
 		PP_BOARD="Nokia G-010S-A, converted to the two-slot layout"
 		return 0
 	fi
@@ -778,8 +860,8 @@ envcfg_check() {
 	done
 	return 0
 }
-# (the in-place upgrade runs it only before its own env write, max_kernel_size, below)
-if [ "$UPGRADE" = 0 ] && [ "$ENGINE" = 0 ]; then envcfg_check; fi
+# (the in-place upgrade runs it only before an env write of its own: the image choice, or max_kernel_size, below)
+if { [ "$UPGRADE" = 0 ] && [ "$ENGINE" = 0 ]; } || [ -n "$CHOICE" ]; then envcfg_check; fi
 
 # ---------------------------------------------------------------- the image's own checks (no cmp/od needed: md5 of the bytes)
 IMG_SIZE=$(wc -c < "$IMAGE" | sed 's/[^0-9]//g')
@@ -798,6 +880,20 @@ if [ -n "$IHSIZE" ]; then
 else
 	KSPAN=""
 fi
+# whose file the image is, as our own firmware's upgrade check says it (Peter-Pon r709 and later); no other firmware can tell. It is
+# told, and nothing is refused for it
+sig_say() {
+	_sg=""
+	if grep -qs '^fwtool_signature()' /lib/upgrade/fwtool.sh; then _sg=$(. /lib/upgrade/fwtool.sh && fwtool_signature "$IMAGE" 2>/dev/null) || _sg=""; fi
+	case "$_sg" in
+		signed*) say "signature: signed by the Peter-Pon project" ;;
+		unsigned) say "signature: none (a private build, or a file with a language built in)" ;;
+		changed) say "WARNING: this file was changed or damaged after it was signed" ;;
+		unknown_key*) say "WARNING: this file is signed with a key this module does not know" ;;
+		*) say "signature: not checked here (Peter-Pon r709 or later can)" ;;
+	esac
+}
+sig_say
 # ---------------------------------------------------------------- UPGRADE: one of our releases from flash -> sysupgrade, settings kept
 # Taken on any slot layout (decided above, with OURS and UPGRADE). Anything else takes the free-slot install, whose every need
 # (fw_printenv / fw_setenv, mtd, /proc/mtd and the kernel's mtdparts= in our layout, /etc/fw_env.config in our env layout) was
@@ -841,17 +937,20 @@ if [ "$UPGRADE" = 1 ]; then
 	if [ "$PP" = 1 ]; then
 		# the plan: the running slot by sysupgrade (settings kept), max_kernel_size first when it is raised; the way back
 		# is the other slot when its header (read now, as the account reads it) names an image
-		_pset="[]"; if [ -n "$MKS_SET" ]; then _pset="[{\"key\":\"max_kernel_size\",\"now\":$(pp_sn "$MKS_CUR_HEX"),\"to\":$(pp_s "$MKS_SET")}]"; fi
+		_pset=$(pp_choice_set); if [ -n "$MKS_SET" ]; then _pset="$_pset{\"key\":\"max_kernel_size\",\"now\":$(pp_sn "$MKS_CUR_HEX"),\"to\":$(pp_s "$MKS_SET")}"; fi
+		_pset="[${_pset%,}]"
 		acc_other || true
 		_pun="[]"; if [ "$NEXT_OTHER" = 0 ] && [ -n "$ACC_OTHER" ]; then _pun=$(pp_list1 "$FWS $(start_set "$FREE") ; reboot"); fi
 		_pnb=$RUN; if [ "$NEXT_OTHER" = 1 ]; then _pnb=$FREE; fi
 		PP_SC=""; _pst=""
 		if [ -n "$MKS_SET" ]; then _pst=$(pp_st max_kernel_size "The boot setting max_kernel_size raised to $MKS_SET, read back." 0); PP_SC=,; fi
-		_pst="[$_pst$(pp_st handover "The upgrade (sysupgrade) writes $(imgw "$PP_TG"), keeps the settings and restarts the module." 0)]"
+		_pst="[$(pp_choice_st)$_pst$(pp_st handover "The upgrade (sysupgrade) writes $(imgw "$PP_TG"), keeps the settings and restarts the module." 0)]"
 		pp_plan upgrade "$(pp_region "$PP_TG" "/dev/$(mtd_line linux | cut -d' ' -f1)" sysupgrade 1)" "$_pset" "[]" "$_pnb" script "" "$_pun" 1 "$_pst"
 	fi
-	if [ "$DRY" = 1 ]; then ACC_MODE=dry; else ACC_MODE=upgrade; ACC_STEP="raising max_kernel_size"; fi
+	if [ "$DRY" = 1 ]; then ACC_MODE=dry; else ACC_MODE=upgrade; fi
 	if [ "$DRY" = 1 ]; then say "dry run — nothing written (sysupgrade -T accepted the image; would run: sysupgrade $IMAGE)"; exit 0; fi
+	choice_fix
+	ACC_STEP="raising max_kernel_size"
 	if [ -n "$MKS_SET" ]; then pp_step max_kernel_size start; fi
 	if [ -n "$MKS_SET" ]; then setenv_rb max_kernel_size "$MKS_SET"; fi
 	if [ -n "$MKS_SET" ]; then acc_changed "  boot setting max_kernel_size: ${MKS_CUR_HEX:-<unset>} -> $MKS_SET (read back)"; fi
@@ -936,6 +1035,10 @@ if [ "$ENGINE" = 1 ]; then
 	_i=""; if [ "$IMAGE" != /tmp/fw.bin ]; then _i=" $IMAGE"; fi
 	_same="sh $0$_i --free-slot"; if [ "$NO_START" = 1 ]; then _same="$_same --no-start"; fi
 	pp_facts "$FREE_NAME"
+	# the firmware's engine reads the boot settings as they are, and refuses a choice of the image it does not know
+	if [ -n "$CHOICE" ]; then
+		die 2 "this module's boot loader chooses the image another way ($CHOICE_WAS), and the running firmware writes no other image then. Nothing was written. Upgrade the running image instead, which puts that right: sh $0$_i" "sh $0$_i"
+	fi
 	FJ=$(omng flash_map upgrade plan "$IMAGE" $_set $_rep --json 2>/dev/null) || true
 	case "$(fj '@.job.state')" in
 		idle) ;;
@@ -978,11 +1081,12 @@ if [ "$ENGINE" = 1 ]; then
 			_pnb=$FREE; _pre=script; _pun=$(pp_list1 "$FWS committed_image $RUN ; reboot")
 		fi
 		_kept=1; if [ "$NO_SETTINGS" = 1 ]; then _kept=0; fi
-		pp_plan install "$(pp_region "$FREE_NAME" "$FREE_DEV" "omng flash_map upgrade" 1)" "[$_pset]" "[]" "$_pnb" "$_pre" "$OUR_IP" "$_pun" "$_kept" "[$_pst]"
+		pp_plan install "$(pp_region "$FREE_NAME" "$FREE_DEV" "omng flash_map upgrade" 1)" "[${_pset%,}]" "[]" "$_pnb" "$_pre" "$OUR_IP" "$_pun" "$_kept" "[$_pst]"
 	fi
 	if [ -n "$BACKUP" ]; then save_backup; fi
 	if [ "$DRY" = 1 ]; then ACC_MODE=dry; say "dry run — nothing written (the running firmware accepts this image)"; exit 0; fi
-	ACC_MODE=slot; ACC_STEP="writing $(imgw "$FREE_NAME")"
+	ACC_MODE=slot
+	ACC_STEP="writing $(imgw "$FREE_NAME")"
 	pp_step write_slot start
 	FJ=$(omng flash_map upgrade run "$IMAGE" --go $_set $_rep --background --json 2>/dev/null 3>&-) || true
 	_i=0; _pc=""; _shown=-10
@@ -1003,7 +1107,7 @@ if [ "$ENGINE" = 1 ]; then
 	if [ "$_st" != done ]; then
 		if [ "$_st" = running ] && [ "${_src:-0}" != 5 ]; then die 1 "the write into image $FREE has not ended after 15 minutes"; fi
 		if [ "$(fj '@.job.env.invalidated')" = true ]; then ACC_FLASH=failed; else ACC_FLASH=""; fi
-		if [ "$_st" = refused ]; then die 2 "$(fj_why) Nothing was written."; fi      # (it refuses before it changes anything)
+		if [ "$_st" = refused ]; then die 2 "$(fj_why) $WRITTEN_YET"; fi      # (it refuses before it changes anything)
 		die 1 "the write into image $FREE did not finish: $(fj_why)"
 	fi
 	ACC_FLASH=ok
@@ -1051,10 +1155,12 @@ if [ "$FREE_SLOT" = 1 ] && [ -z "$BACKUP" ] && [ "$OURS" = 1 ] \
 		pp_step compare done
 		say "this image is the firmware the stick runs (image$RUN): the flash engine copies it to image$FREE WITH your settings and does not reboot (image$RUN still starts); to start the copy afterwards: fw_setenv committed_image $FREE ; reboot"
 		pp_facts "$FREE_NAME"
-		_pst=""; if [ "$PP" = 1 ]; then PP_SC=""; _pst="[$(pp_st copy "The flash engine copies the running firmware to $(imgw "$FREE_NAME"), with the settings." 0)]"; fi
-		pp_plan copy "$(pp_region "$FREE_NAME" "$FREE_DEV" "omng flash_map copy run --go" 1)" "[]" "[]" "$RUN" none "" "[]" 1 "$_pst"
+		_pst=""; if [ "$PP" = 1 ]; then PP_SC=""; _pst="[$(pp_choice_st)$(pp_st copy "The flash engine copies the running firmware to $(imgw "$FREE_NAME"), with the settings." 0)]"; fi
+		_pset=$(pp_choice_set)
+		pp_plan copy "$(pp_region "$FREE_NAME" "$FREE_DEV" "omng flash_map copy run --go" 1)" "[${_pset%,}]" "[]" "$RUN" none "" "[]" 1 "$_pst"
 		if [ "$DRY" = 1 ]; then ACC_MODE=dry; else ACC_MODE=copy; fi
 		if [ "$DRY" = 1 ]; then say "dry run — nothing written (would run: omng flash_map copy run --go)"; exit 0; fi
+		choice_fix
 		PP_HANDED="omng flash_map copy run --go"; PP_EXEC=1; pp_step copy start
 		acc_print 0 || true      # (errexit off inside it: an account that fails never stops the run)
 		exec omng flash_map copy run --go
@@ -1234,6 +1340,7 @@ if [ "$PP" = 1 ]; then
 	# the steps in the order they run; write_slot is found done when the free slot holds the image already (HAVE)
 	PP_SC=""; _pst=""
 	if [ -n "$BACKUP" ]; then _pst=$(pp_st backup "U-Boot, the boot settings and $(imgw "$FREE_NAME") saved to $BACKUP." 0); PP_SC=,; fi
+	if [ -n "$CHOICE" ]; then _pst="$_pst$PP_SC$(pp_choice_st)"; PP_SC=""; fi
 	if [ "$_pw" = 1 ] && command -v onu >/dev/null 2>&1; then _pst="$_pst$(pp_st watchdog "The GPON driver's no-fibre restart off until the next restart." 0)"; PP_SC=,; fi
 	_pd=1; if [ "$_pw" = 1 ]; then _pd=0; fi
 	_pst="$_pst$(pp_st write_slot "Peter-Pon written to $(imgw "$FREE_NAME"), read back." "$_pd")"; PP_SC=,
@@ -1262,6 +1369,7 @@ if [ "$DRY" = 1 ]; then
 	exit 0
 fi
 
+choice_fix
 # ---------------------------------------------------------------- write the free slot (skip if it already holds the image: HAVE, above)
 if [ "$HAVE" = "$IMG_MD5" ]; then
 	say "$FREE_NAME already holds this image (md5 $IMG_MD5) — not rewriting"

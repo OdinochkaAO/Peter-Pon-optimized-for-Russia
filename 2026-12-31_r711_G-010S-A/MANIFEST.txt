@@ -1,0 +1,29 @@
+# Nokia G-010S-A - build 2026-12-31_r711_G-010S-A
+
+Module: Nokia G-010S-A (Lantiq FALC ON (same chip as the MA5671A))
+Status in Peter-Pon: experimental
+
+## Contents
+
+| Path | Bytes | SHA-256 |
+|---|---|---|
+| `firmware/build.log` | 346655 | `a5b88a5f53f826667a90052de974238fafc40531e37af3e8708a14722a3e1ebb` |
+| `firmware/BUILD_EXIT_CODE` | 2 | `9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa` |
+| `firmware/BUILD-INFO.txt` | 788 | `7eaa5d7b4fd6a55a780dc7ffca7b3898b78d5f6b6bc0452ad256909039fb7bf5` |
+| `firmware/g010sa.sh` | 103427 | `791a9bcd4e4fd4eb79660c62a817394652fcee0f55a7722bf303e0d5151971f7` |
+| `firmware/G010SA.txt` | 7131 | `33f3ece38d9d5c0447561be0ebff1419cf97c81ada2d8ed8183895be584dc6c5` |
+| `firmware/g010sa_pc.sh` | 13637 | `1a02e72ceac03e752a0ec5e416d146d5ce85d035ae329c50b144ddaf72359079` |
+| `firmware/install.sh` | 101347 | `a91700db57c01b48d05731f454f4e925dce2914f526d43e55065d30cefc71b9f` |
+| `firmware/languages/luci-i18n-peterpon-ru-711-r1.apk` | 879960 | `e06584a98c8c1ae732b7f2fa4059c6dc22b56a8eacf4925106de32694ebd7593` |
+| `firmware/openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin` | 7078540 | `40f05d308b31d6b25200e07c036b831a3e97188cd22c1d4703a65c7fc1bb9f1a` |
+| `firmware/SOURCE-INFO.txt` | 1300 | `4b68a5264968c9fae317a8e592d1ef39d43a392a1d1d707f40400ce9dec2d16b` |
+
+## Where the rest is
+
+- Guides (backup, install, setup, update through the web UI, recovery, serial console): `..\documentation\` - one set for all builds.
+- Backups of your stick (flash dumps, identity values) are never part of a build: make them yourself and keep them outside this folder (see `..\documentation\01-backup.md`).
+
+## Safety
+
+A build is produced and packaged only. No firmware write and no reboot of any stick is ever done by the pipeline.
+Verify `firmware\SHA256SUMS`, review the installer dry-run, then flash.

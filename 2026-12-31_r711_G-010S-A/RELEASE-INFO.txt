@@ -1,0 +1,28 @@
+Release: 2026-12-31_r711_G-010S-A
+Module: Nokia G-010S-A
+Created: 2026-12-31 08:17:08 +03:00
+
+Firmware
+  Peter-Pon tag: r711 (commit 9e3bd8a58b094a3c6fb1cc837f1f9c2a70589162)
+  Image: openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin
+  Image bytes: 7078540
+  Image SHA256: 40f05d308b31d6b25200e07c036b831a3e97188cd22c1d4703a65c7fc1bb9f1a
+  Installer SHA256: a91700db57c01b48d05731f454f4e925dce2914f526d43e55065d30cefc71b9f
+  Built UTC: 2026-12-31T05:17:04Z
+  Management address: 192.168.1.1
+  Languages in the image: ru
+
+This module
+  Status: experimental
+  First install: g010sa.sh convert (flash conversion, UART recommended)
+  Serial adapter needed: True
+
+Build
+  Docker image: ubuntu:22.04 (present before run: True, pulled: False)
+  Docker volume: ppbuild (present before run: True, tree prepared: False)
+  Build duration: 1535 s
+  Jobs: 12
+
+Result
+  Files: 10, total 8,1 MB
+  Firmware write performed: no

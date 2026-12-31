@@ -86,9 +86,11 @@ fi
 say "Fetching Peter-Pon ${TAG}"
 rm -rf "$PROJECT/src" /tmp/pp.tgz
 mkdir -p "$PROJECT/src"
-curl -fL --retry 3 --retry-delay 2 \
+curl -fL --retry 5 --retry-all-errors --retry-delay 5 --connect-timeout 30 \
+  --speed-limit 1024 --speed-time 60 \
   "https://codeload.github.com/metal-stress/peter-pon-openwrt-falcon/tar.gz/refs/tags/${TAG}" \
   -o /tmp/pp.tgz
+[ -s /tmp/pp.tgz ] || { echo "ERROR: ${TAG} archive is empty or was not downloaded" >&2; exit 1; }
 tar -xzf /tmp/pp.tgz --strip-components=1 -C "$PROJECT/src"
 [ -f "$PROJECT/src/setup.sh" ] || { echo "ERROR: ${TAG} archive has no setup.sh" >&2; exit 1; }
 
@@ -102,6 +104,26 @@ fi
 rm -rf "$BUILD"
 cd "$PROJECT/src"
 ./setup.sh "$BUILD" || true
+
+# setup.sh runs 'feeds update -a', which does NOT stop on a failed feed: a transient TLS error while
+# cloning one feed (git.openwrt.org is flaky) leaves feeds/<name> missing, and 'make defconfig' then
+# produces no .config at all. Repair the missing feeds and run the configuration step again.
+if [ -d "$BUILD" ] && [ ! -f "$BUILD/.config" ]; then
+  say "setup.sh left no .config; checking the feeds and retrying"
+  cd "$BUILD"
+  missing=""
+  while read -r _ name url _; do
+    case "$name" in ''|'#'*) continue ;; esac
+    [ -d "feeds/$name" ] || missing="$missing $name"
+  done < feeds.conf
+  if [ -n "$missing" ]; then
+    say "feeds missing:$missing - updating again"
+    ./scripts/feeds update -a || true
+  fi
+  cp "$PROJECT/src/config.seed" .config
+  make defconfig || true
+  cd "$PROJECT/src"
+fi
 if [ -d "$PROJECT/dl.keep" ]; then
   mkdir -p "$BUILD"
   # Keep whichever is larger: the freshly created dl/ or the one carried over.
@@ -112,7 +134,16 @@ if [ -d "$PROJECT/dl.keep" ]; then
     mv "$PROJECT/dl.keep" "$BUILD/dl"
   fi
 fi
-[ -f "$BUILD/.config" ] || { echo "ERROR: setup.sh did not produce .config for ${TAG}" >&2; exit 1; }
+[ -f "$BUILD/.config" ] || {
+  echo "ERROR: setup.sh did not produce .config for ${TAG}" >&2
+  if [ -d "$BUILD/feeds" ]; then
+    while read -r _ name url _; do
+      case "$name" in ''|'#'*) continue ;; esac
+      [ -d "$BUILD/feeds/$name" ] || echo "  feed '$name' was never cloned ($url)" >&2
+    done < "$BUILD/feeds.conf"
+  fi
+  exit 1
+}
 
 # ---- 6. record the prepared version -----------------------------------------
 printf '%s\n' "$TAG" > "$STAMP"
